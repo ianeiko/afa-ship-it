@@ -16,7 +16,11 @@ live:      both live in Postgres (Supabase), the app runs on Vercel
 
 ## Setup
 
-First set up Claude Code, git, Node 22+ and uv with the course starter guide.
+You need four tools:
+[Claude Code](https://code.claude.com/docs/en/setup),
+[git](https://git-scm.com/downloads),
+[Node 22 or newer](https://nodejs.org/en/download) and
+[uv](https://docs.astral.sh/uv/getting-started/installation/).
 This exercise adds an [OpenRouter](https://openrouter.ai/keys) key now, and
 free [Vercel](https://vercel.com) and [LangSmith](https://smith.langchain.com)
 accounts later (ISSUE-3 and ISSUE-4). The database is Supabase, added from
@@ -71,6 +75,9 @@ issue's acceptance checks before the next.
 
 You are done when `python3 scripts/smoke.py https://<your-app>.vercel.app`
 prints `all checks passed`.
+
+Stuck, or curious how we did it? The `solution` branch holds the finished
+app: `git diff main solution -- backend/helpdesk/agent.py`.
 
 ## Troubleshooting
 

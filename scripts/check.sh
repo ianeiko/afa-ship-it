@@ -11,13 +11,13 @@ miss() { printf 'MISSING  %-46s -> %s\n' "$1" "$2"; fail=1; }
 todo() { printf 'todo     %-46s -> %s\n' "$1" "$2"; }
 
 for tool in git claude uv; do
-  command -v "$tool" >/dev/null 2>&1 && ok "$tool" || miss "$tool" "course starter guide"
+  command -v "$tool" >/dev/null 2>&1 && ok "$tool" || miss "$tool" "README, Setup: install links"
 done
 if command -v node >/dev/null 2>&1; then
   major=$(node -p 'process.versions.node.split(".")[0]')
-  [ "$major" -ge 22 ] && ok "node $(node -v)" || miss "node $(node -v) is older than 22" "course starter guide"
+  [ "$major" -ge 22 ] && ok "node $(node -v)" || miss "node $(node -v) is older than 22" "README, Setup: install links"
 else
-  miss "node" "course starter guide"
+  miss "node" "README, Setup: install links"
 fi
 
 # The key: present, filled in, and invisible to git. The value is never shown.
