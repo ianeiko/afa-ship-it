@@ -1,0 +1,14 @@
+.DS_Store
+# Secrets: never commit these
+.env
+.env.*
+!.env.example
+# Local build output and tool state
+.vercel/
+node_modules/
+.next/
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.deepeval/
