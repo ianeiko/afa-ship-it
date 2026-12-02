@@ -109,14 +109,14 @@
         "rules": [
           "E501"
         ],
-        "code": "message = \"Your config is ready. Copy it into ruff.toml at the root of your project and run ruff.\"\n"
+        "code": "def configure(build_config, picks):\n    return build_config(picks, rule_sets=[\"ruff-default\"], line_length=88, comments=True)\n"
       },
       "recommended": "a",
-      "reason": "88 is Ruff's default, the same as Black, so formatted code from most projects already fits. With long lines left to the formatter, `ruff format` wraps this example at 88 and leaves it alone at 100; E501 flags it only if you pick \"Flag them\" on the next card.",
+      "reason": "88 is Ruff's default, the same as Black; `ruff format` wraps this call at 88 and leaves it alone at 100.",
       "includedIn": [
         "ruff-default"
       ],
-      "source": "docs/configuration.md default settings ('Same as Black. line-length = 88')"
+      "source": "docs/configuration.md default settings ('Same as Black. line-length = 88'); `ruff format --diff` run on the example at 88 and 100"
     },
     {
       "id": "long-lines",
