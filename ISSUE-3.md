@@ -40,6 +40,10 @@ Budget: 150 changed lines (the command in `AGENTS.md`).
   the example. Picking moves to the next card; going back shows the earlier
   pick and lets you change it. Picks live in the page's state; every change
   sends all picks to `POST /api/config`. A "Copy" button copies the config.
+- Rule sets: `GET /api/cards` also returns `ruleSets` from `cards.json`.
+  Each card says which rule sets include its stricter option, by their
+  `name` (from `includedIn`), or "In no common rule set" when the list is
+  empty.
 - Tests in `backend/tests/`, using the Ruff installed in the venv (find its
   binary with `from ruff.__main__ import find_ruff_bin`):
   - every selector in `cards.json` (in `extendSelect`, `ignore`, `example.rules`
@@ -56,6 +60,8 @@ Budget: 150 changed lines (the command in `AGENTS.md`).
   new tests.
 - Open http://localhost:3000: click the recommended option on every card;
   the config at the end is the same text as `backend/ruff.toml`.
+- The imports card names Ruff's default and the docs' starter set; the
+  security card says "In no common rule set".
 - Go back to "Line length 88 or 100?", pick 100: the config says
   `line-length = 100` and keeps every other pick.
 - Report the changed-line count from `AGENTS.md`.

@@ -2,8 +2,14 @@
   "ruffVersion": "0.17.6",
   "about": "Every recommendation and rule-set membership below comes from Ruff's own docs and rule export at version 0.17.6. Each card's 'source' names the page. Options add to Ruff's default rule set: a config with no picks is Ruff's default.",
   "ruleSets": {
-    "ruff-default": "Ruff 0.17.6's default rule set (no select in the config). docs/tutorial.md, 'Rule Selection': 'the default rule set is a great place to start'.",
-    "ruff-docs-starter": "The set docs/linter.md, 'Rule selection', gives as 'some of the most popular rules (without being too pedantic)': E, F, UP, B, SIM, I."
+    "ruff-default": {
+      "name": "Ruff's default",
+      "about": "Ruff 0.17.6's default rule set (no select in the config). docs/tutorial.md, 'Rule Selection': 'the default rule set is a great place to start'."
+    },
+    "ruff-docs-starter": {
+      "name": "Ruff docs' starter set",
+      "about": "The set docs/linter.md, 'Rule selection', gives as 'some of the most popular rules (without being too pedantic)': E, F, UP, B, SIM, I."
+    }
   },
   "cards": [
     {
@@ -106,7 +112,7 @@
         "code": "message = \"Your config is ready. Copy it into ruff.toml at the root of your project and run ruff.\"\n"
       },
       "recommended": "a",
-      "reason": "88 is Ruff's default, the same as Black, so formatted code from most projects already fits.",
+      "reason": "88 is Ruff's default, the same as Black, so formatted code from most projects already fits. With long lines left to the formatter, `ruff format` wraps this example at 88 and leaves it alone at 100; E501 flags it only if you pick \"Flag them\" on the next card.",
       "includedIn": [
         "ruff-default"
       ],

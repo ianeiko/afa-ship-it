@@ -7,9 +7,10 @@
 - Ruff's default changed: in 0.17.6 it is no longer `E4, E7, E9, F` but about
   400 rules chosen by category, including `I001`, `B008` and `BLE001`. That
   is why some options add nothing and others only `ignore` a rule. See the
-  full list with `uvx ruff@0.17.6 check --show-settings <any file>`. `stricter` names the option whose
-  rules flag `example.code`; `recommended` and `reason` give the happy path;
-  `includedIn` and `source` say where in Ruff's docs that comes from.
+  full list with `uvx ruff@0.17.6 check --show-settings <any file>`.
+- `stricter` names the option whose rules flag `example.code`; `recommended` and `reason` give the happy path;
+  `includedIn` names rule sets from `ruleSets`, each with a display `name`;
+  `source` says where in Ruff's docs it all comes from.
 - `rules.json`: Ruff's own rule text for the rule groups the cards use, stable
   rules only. Every rule has its summary; the rules a card shows as examples
   also have their full explanation. Rebuild it from `backend/`:
