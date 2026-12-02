@@ -81,6 +81,13 @@ OpenRouter key in `backend/.env` as `OPENROUTER_API_KEY=...` first.
 > first" questions: (write them here). Run its acceptance checks and fix
 > failures within scope. Then report the changed-line count from AGENTS.md.
 
+**6. [ISSUE-6.md](./ISSUE-6.md): checks.** A guardrail before the model,
+tests with a scripted model, one eval with a judge model.
+
+> Read ISSUE-6.md and implement it end to end. My answers to its "ask me
+> first" questions: (write them here). Run its acceptance checks and fix
+> failures within scope. Then report the changed-line count from AGENTS.md.
+
 To see what any step changed:
 
 ```bash
