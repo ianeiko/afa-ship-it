@@ -51,6 +51,13 @@ agent's empty slot.
 > first" questions: (write them here). Run its acceptance checks and fix
 > failures within scope. Then report the changed-line count from AGENTS.md.
 
+**2. [ISSUE-2.md](./ISSUE-2.md): the rules.** Ruff and ESLint config, a hook
+that shows Claude its lint failures, and a project `/verify` skill.
+
+> Read ISSUE-2.md and implement it end to end. My answers to its "ask me
+> first" questions: (write them here). Run its acceptance checks and fix
+> failures within scope. Then report the changed-line count from AGENTS.md.
+
 To see what any step changed:
 
 ```bash
