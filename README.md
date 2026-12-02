@@ -73,6 +73,14 @@ OpenRouter key in `backend/.env` as `OPENROUTER_API_KEY=...` first.
 > first" questions: (write them here). Run its acceptance checks and fix
 > failures within scope. Then report the changed-line count from AGENTS.md.
 
+**5. [ISSUE-5.md](./ISSUE-5.md): live.** One settings module for the key,
+`vercel.json`, a health route, one deploy. Needs `npm i -g vercel` and
+`vercel login`.
+
+> Read ISSUE-5.md and implement it end to end. My answers to its "ask me
+> first" questions: (write them here). Run its acceptance checks and fix
+> failures within scope. Then report the changed-line count from AGENTS.md.
+
 To see what any step changed:
 
 ```bash
