@@ -97,6 +97,13 @@ suggested pick per card; get a summary of your config at the end.
 > first" questions: (write them here). Run its acceptance checks and fix
 > failures within scope. Then report the changed-line count from AGENTS.md.
 
+**7. [ISSUE-7.md](./ISSUE-7.md): checks.** A guardrail before the model,
+tests with a scripted model, one eval with a judge model.
+
+> Read ISSUE-7.md and implement it end to end. My answers to its "ask me
+> first" questions: (write them here). Run its acceptance checks and fix
+> failures within scope. Then report the changed-line count from AGENTS.md.
+
 To see what any step changed:
 
 ```bash
