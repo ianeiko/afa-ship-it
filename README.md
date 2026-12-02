@@ -67,6 +67,13 @@ that shows Claude its lint failures, and a project `/verify` skill.
 > first" questions: (write them here). Run its acceptance checks and fix
 > failures within scope. Then report the changed-line count from AGENTS.md.
 
+**3. [ISSUE-3.md](./ISSUE-3.md): the cards.** All 34 cards, back and change,
+who uses each choice, the full config, tests that run the real Ruff.
+
+> Read ISSUE-3.md and implement it end to end. My answers to its "ask me
+> first" questions: (write them here). Run its acceptance checks and fix
+> failures within scope. Then report the changed-line count from AGENTS.md.
+
 To see what any step changed:
 
 ```bash
