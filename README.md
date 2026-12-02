@@ -50,28 +50,28 @@ the prompt and add your answers to the brief's "ask me first" questions:
 git switch -c my-step-2 origin/step-1     # step 1 starts from origin/main
 ```
 
-**1. [ISSUE-1.md](./ISSUE-1.md): the skeleton.** One card, one config, the
+**1. [ISSUE-1.md](./ISSUE-1.md), [PR #6](https://github.com/ianeiko/afa-ship-it/pull/6): the skeleton.** One card, one config, the
 agent's empty slot.
 
 > Read ISSUE-1.md and implement it end to end. My answers to its "ask me
 > first" questions: (write them here). Run its acceptance checks and fix
 > failures within scope. Then report the changed-line count from AGENTS.md.
 
-**2. [ISSUE-2.md](./ISSUE-2.md): the rules.** Ruff and ESLint config, a hook
+**2. [ISSUE-2.md](./ISSUE-2.md), [PR #1](https://github.com/ianeiko/afa-ship-it/pull/1): the rules.** Ruff and ESLint config, a hook
 that shows Claude its lint failures, and a project `/verify` skill.
 
 > Read ISSUE-2.md and implement it end to end. My answers to its "ask me
 > first" questions: (write them here). Run its acceptance checks and fix
 > failures within scope. Then report the changed-line count from AGENTS.md.
 
-**3. [ISSUE-3.md](./ISSUE-3.md): the cards.** The whole deck, back and
+**3. [ISSUE-3.md](./ISSUE-3.md), [PR #2](https://github.com/ianeiko/afa-ship-it/pull/2): the cards.** The whole deck, back and
 change, the full config, tests that run the real Ruff.
 
 > Read ISSUE-3.md and implement it end to end. My answers to its "ask me
 > first" questions: (write them here). Run its acceptance checks and fix
 > failures within scope. Then report the changed-line count from AGENTS.md.
 
-**4. [ISSUE-4.md](./ISSUE-4.md): the agent.** "I don't know" explains a card
+**4. [ISSUE-4.md](./ISSUE-4.md), [PR #3](https://github.com/ianeiko/afa-ship-it/pull/3): the agent.** "I don't know" explains a card
 from Ruff's own rule text; a box takes follow-up questions. Put your
 OpenRouter key in `backend/.env` as `OPENROUTER_API_KEY=...` first.
 
@@ -79,7 +79,7 @@ OpenRouter key in `backend/.env` as `OPENROUTER_API_KEY=...` first.
 > first" questions: (write them here). Run its acceptance checks and fix
 > failures within scope. Then report the changed-line count from AGENTS.md.
 
-**5. [ISSUE-5.md](./ISSUE-5.md): live.** One settings module for the key,
+**5. [ISSUE-5.md](./ISSUE-5.md), [PR #4](https://github.com/ianeiko/afa-ship-it/pull/4): live.** One settings module for the key,
 `vercel.json`, a health route, one deploy. Needs `npm i -g vercel` and
 `vercel login`.
 
@@ -87,7 +87,7 @@ OpenRouter key in `backend/.env` as `OPENROUTER_API_KEY=...` first.
 > first" questions: (write them here). Run its acceptance checks and fix
 > failures within scope. Then report the changed-line count from AGENTS.md.
 
-**6. [ISSUE-6.md](./ISSUE-6.md): checks.** A guardrail before the model,
+**6. [ISSUE-6.md](./ISSUE-6.md), [PR #5](https://github.com/ianeiko/afa-ship-it/pull/5): checks.** A guardrail before the model,
 tests with a scripted model, one eval with a judge model.
 
 > Read ISSUE-6.md and implement it end to end. My answers to its "ask me
