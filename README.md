@@ -34,7 +34,7 @@ bash scripts/check.sh                    # MISSING = fix now, todo = an issue do
 ```
 
 The two `npx skills` lines give Claude Code current LangChain and DeepEval
-guidance. For any other library, paste current docs from
+guidance. They add `.agents/`, `.claude/` and `skills-lock.json`; commit them. For any other library, paste current docs from
 [Context7](https://context7.com) above your prompt.
 
 Or open `claude` here and paste:
@@ -85,5 +85,5 @@ app: `git diff main solution -- backend/helpdesk/agent.py`.
 | --- | --- |
 | `KeyError: 'OPENROUTER_API_KEY'` on start | `backend/.env` is missing or empty. See Setup. |
 | The page says the helpdesk could not answer | Is the back end running on port 8000? Read its terminal. |
-| The answer appears all at once, after a pause | Expected: `openai/gpt-6-luna` thinks, then sends its answer in one burst. The smoke check prints a `warn` line about it. ISSUE-4 shortens the pause. |
+| The answer appears all at once, after a pause | Expected: `openai/gpt-6-luna` thinks, then sends its answer in one burst. The smoke check usually prints a `warn` line about it. ISSUE-4 shortens the pause. |
 | 401 from OpenRouter | The key is wrong or out of credit: https://openrouter.ai/keys |

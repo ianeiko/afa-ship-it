@@ -116,11 +116,12 @@ report("25" in answer, f"the answer has the fact from the handbook: {answer[:80]
 # Plain zip: this script must also run on the Python 3.9 that macOS ships.
 pairs = zip(parts, times)  # noqa: B905
 deltas = [seconds for part, seconds in pairs if part["type"] == "text-delta"]
+print(f"      chat id {chat_id} (find its trace and its log line with this)")
 if deltas:
     spread = deltas[-1] - deltas[0]
     print(f"      first text after {deltas[0]:.1f}s, finished after {times[-1]:.1f}s")
     report(
-        len(deltas) < 3 or spread > 0.05,
+        len(deltas) < 5 or spread > 0.3,
         f"text arrived over {spread:.2f}s in {len(deltas)} pieces. All at once means a "
         "proxy buffers the stream, or the model sends its answer in one burst "
         "(openai/gpt-6-luna does)",

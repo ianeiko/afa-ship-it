@@ -71,8 +71,11 @@ and an eval suite scores the real agent's answers.
      (three days remote, 400 euros, 30 days, 5 days carried over; accept
      "three" or "3"), then `FaithfulnessMetric` and `AnswerRelevancyMetric`
      with threshold 0.7.
-   - two questions it does not answer (dress code, dogs). One `GEval` metric:
-     the answer says the handbook does not cover it and invents no policy.
+   - two questions it does not answer (dress code, dogs). One `GEval` metric,
+     threshold 0.7: the answer says the handbook does not cover it and
+     invents no policy.
+   The eval always builds its own in-memory store, even when `POSTGRES_URL`
+   is set later.
 3. The judge goes through OpenRouter too:
    `deepeval.models.OpenRouterModel(model="openai/gpt-6-luna", temperature=0)`,
    passed as `model=` to each metric.
@@ -80,9 +83,8 @@ and an eval suite scores the real agent's answers.
    `agent.invoke(...)`. Skip the whole file when `OPENROUTER_API_KEY` is not
    set. Without a key,
    `uv run pytest evals -q` reports the cases as skipped.
-5. Run `uv run deepeval test run evals`. Our run took 60 seconds. One
-   helpdesk question cost about 0.0001 dollars; the judge adds a few model
-   calls per question.
+5. Run `uv run deepeval test run evals`. Our runs took between one and two
+   and a half minutes and cost about 0.003 dollars each.
 
 ## Optional: a model-based check
 

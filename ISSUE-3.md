@@ -22,9 +22,10 @@ health endpoint are ISSUE-4.
 
 ## Part A: settings and secrets
 
-1. `backend/helpdesk/settings.py`: the only module that reads the
-   environment. It fails at start with a message that names each missing
-   variable and never shows a value.
+1. `backend/helpdesk/settings.py`: the only module of the app that reads
+   the environment. It fails at start with a message that names each missing
+   variable and never shows a value. The eval file may still check that the
+   key exists, to skip itself.
 2. `VERCEL_ENV` is `preview` or `production` on Vercel. There, `POSTGRES_URL`
    is required: a deployed copy must not fall back to memory, because every
    instance would hold different conversations. Locally it stays optional.
@@ -35,7 +36,8 @@ health endpoint are ISSUE-4.
    stop `load_dotenv` from reading a real `.env`.
 5. Check and report:
    - `git check-ignore backend/.env` prints the path
-   - `git log -p | grep -c "sk-or-"` prints 0
+   - `git log -p | grep -cE "sk-or-v1-[A-Za-z0-9]{16,}"` prints 0 (the
+     pattern needs the key's long tail, or it matches this file)
    - `grep -rn "NEXT_PUBLIC_" frontend/ --include=*.ts --include=*.tsx` finds
      no key: anything with that prefix is sent to the browser
 
@@ -53,8 +55,9 @@ health endpoint are ISSUE-4.
    - vector size 1536 for `openai/text-embedding-3-small`
 3. `python -m helpdesk.setup_db`: creates the memory tables
    (`checkpointer.setup()`), creates the vector table, embeds the handbook and
-   stores it. It uses `POSTGRES_URL_NON_POOLING` when set. The app never
-   creates tables: schema changes are a deploy step, not a request step.
+   stores it. It uses `POSTGRES_URL_NON_POOLING` when set. It is safe to run
+   again: it replaces the handbook table. The app never creates tables:
+   schema changes are a deploy step, not a request step.
 4. `main.py` picks Postgres when `POSTGRES_URL` is set, memory otherwise.
 
 ### Facts found by running it (against Supabase, from a laptop and from Vercel)
@@ -103,10 +106,13 @@ health endpoint are ISSUE-4.
    sensitive value can be written and never read back.
 5. To run `setup_db` from your laptop, pull the database variables with
    `vercel env pull backend/.env.vercel`, copy `POSTGRES_URL` and
-   `POSTGRES_URL_NON_POOLING` into `backend/.env`, delete the pulled file, and
-   run `cd backend && uv run python -m helpdesk.setup_db`.
-6. `vercel deploy --prod` goes live. Run the smoke check against the short
-   public URL. For later changes, plain `vercel deploy` gives a preview:
+   `POSTGRES_URL_NON_POOLING` into `backend/.env` (one variable per line;
+   make sure the file ended with a newline first), delete the pulled file,
+   list the variable names to check, and run
+   `cd backend && uv run python -m helpdesk.setup_db`.
+6. `vercel deploy --prod` goes live. Wait a few seconds: the short public
+   URL serves the previous deployment for a moment. Then run the smoke check
+   against it. For later changes, plain `vercel deploy` gives a preview:
    open it in a browser where you are logged in to Vercel, then promote
    with `--prod`. (Vercel's docs: the first deployment of a new project is
    always a production deployment.)
@@ -118,16 +124,19 @@ health endpoint are ISSUE-4.
 - `vercel integration add supabase` stops the first time with
   `integration_terms_acceptance_required` and a link. I open the link and
   accept the terms; then the same command succeeds and connects the database
-  to the project. It sets 18 variables. They are plain config values, not
-  secrets, and `vercel env pull` writes them out with their values.
+  to the project. It sets 18 variables. Vercel stores them as readable
+  config, and `vercel env pull` writes them out with their values, although
+  they include the database password and Supabase's service keys. Treat the
+  pulled file as a secret and delete it when you are done.
 - `printf %s "$VALUE" | vercel env add NAME production,preview --sensitive --yes`
   adds a secret without the value appearing on screen. Newer CLI versions
   also accept `--environment`; check `vercel env add --help`.
-- `vercel link` appends `.env*` to `.gitignore`. That line also hides
-  `.env.example` from future commits; remove it, the rules above it already
-  cover every real env file.
-- Run CLI commands that should not ask questions with `--yes` and
-  `< /dev/null`. Without a terminal, `vercel deploy` can wait forever.
+- `vercel link` creates `.vercel/` and a root `.env.local` holding a Vercel
+  token, and appends `.vercel` and `.env*` to `.gitignore`. Check that
+  `git status` shows neither file.
+- Run `vercel link` and `vercel deploy` with `--yes` and `< /dev/null`.
+  Without a terminal, `vercel deploy` can wait forever. Not every command
+  takes `--yes`: `vercel env ls` rejects it.
 - Each deployment gets its own long URL, and that URL asks for a Vercel
   login. The short project URL (`https://<project>.vercel.app`) is public
   once you deploy to production. Point the smoke check at the short one.
