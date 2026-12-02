@@ -19,25 +19,43 @@ class ExplainRequest(BaseModel):
 
 
 def build_config(cards: dict[str, dict], picks: dict[str, str]) -> str:
-    select: set[str] = set()
-    ignore: set[str] = set()
     for card_id, option_id in picks.items():
-        card = cards.get(card_id)
-        option = (
-            next((o for o in card["options"] if o["id"] == option_id), None)
-            if card
-            else None
-        )
-        if option is None:
+        options = cards[card_id]["options"] if card_id in cards else []
+        if not any(o["id"] == option_id for o in options):
             raise HTTPException(404, f"Unknown card or option: {card_id}={option_id}")
-        select.update(option["extendSelect"])
-        ignore.update(option["ignore"])
-    lines = ["# ruff.toml from Lint Picker", "", "[lint]"]
+    # Card order, not the order the picks arrived in.
+    chosen = [
+        next(o for o in card["options"] if o["id"] == picks[card["id"]])
+        for card in cards.values()
+        if card["id"] in picks
+    ]
+    select = [s for o in chosen for s in o["extendSelect"]]
+    ignore = [s for o in chosen for s in o["ignore"]]
+    tables: dict[str, dict] = {"": {}, "lint": {}}
     if select:
-        lines.append(f"extend-select = {json.dumps(sorted(select))}")
+        tables["lint"]["extend-select"] = list(dict.fromkeys(select))
     if ignore:
-        lines.append(f"ignore = {json.dumps(sorted(ignore))}")
+        tables["lint"]["ignore"] = list(dict.fromkeys(ignore))
+    for option in chosen:
+        for key, value in option["settings"].items():
+            if isinstance(value, dict):
+                tables.setdefault(key, {}).update(value)
+            else:
+                table, _, name = key.rpartition(".")
+                tables.setdefault(table, {})[name] = value
+    lines = ["# ruff.toml from Lint Picker"]
+    for table, values in tables.items():
+        if not values:
+            continue
+        lines += ["", f"[{table}]"] if table else [""]
+        lines += [f"{_key(k)} = {json.dumps(v)}" for k, v in values.items()]
     return "\n".join(lines) + "\n"
+
+
+def _key(key: str) -> str:
+    """A bare TOML key when it can be one, else a quoted one."""
+    bare = key.replace("-", "").replace("_", "").isalnum()
+    return key if bare else json.dumps(key)
 
 
 def create_app() -> FastAPI:

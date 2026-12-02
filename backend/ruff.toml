@@ -1,8 +1,9 @@
-# The app's own happy path: the recommended option of every card.
+# ruff.toml from Lint Picker
+
 line-length = 88
 
 [lint]
-extend-select = ["B", "C4", "E1", "E4", "E7", "E9", "F", "UP", "W"]
+extend-select = ["E1", "E4", "E7", "E9", "W", "F", "B", "UP", "C4"]
 
 [format]
 quote-style = "double"
