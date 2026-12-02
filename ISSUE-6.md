@@ -37,8 +37,10 @@ Budget: 150 changed lines (the command in `AGENTS.md`).
 - `backend/tests/scripted_model.py`: a LangChain `BaseChatModel` subclass
   that replies with the next `AIMessage` from a list it is given, counts its
   calls, and whose `bind_tools` returns itself. No network, no key.
-- `backend/tests/test_explain.py`, using
-  `create_app(agent=create_agent(ScriptedModel(...), tools=[lookup_rule]))`:
+- `backend/tests/test_explain.py`: pass `create_app` the same agent the app
+  builds, on the scripted model instead of the real one. Read how
+  `backend/agent.py` builds it first; if the model cannot be swapped, add
+  one parameter for it, nothing more. The tests:
   - a scripted tool call to `lookup_rule` with `T201`, then an answer:
     the route returns the answer and `rules == ["T201"]`;
   - a rule code the model only mentions in its text, without a tool call,
