@@ -85,6 +85,7 @@ export default function Home() {
     const d = await post("/api/suggest", { description: project.trim() });
     setWaiting(false);
     if (!d.ok) return setSummary(typeof d.detail === "string" ? d.detail : "No suggestions this time.");
+    if (d.refusal) return setSummary(d.refusal);
     setSuggested(Object.fromEntries(d.suggestions.map((x: Suggested) => [x.cardId, x])));
     setStarted(true);
   }

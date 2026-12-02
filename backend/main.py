@@ -6,6 +6,7 @@ from typing import Literal
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
+import guardrail
 import settings
 from agent import build_explainer
 from assist import build_suggester, build_summarizer
@@ -100,11 +101,15 @@ def create_app(explainer=None, suggester=None, summarizer=None) -> FastAPI:
         card = by_id.get(body.cardId)
         if card is None:
             raise HTTPException(404, f"Unknown card: {body.cardId}")
+        if refusal := guardrail.check(body.question):
+            return {"explanation": refusal, "rules": [], "follow_ups": []}
         history = [turn.model_dump() for turn in body.history]
         return model("explain")(card, body.question, history)
 
     @app.post("/api/suggest")
     def post_suggest(body: SuggestRequest) -> dict:
+        if refusal := guardrail.check(body.description):
+            return {"suggestions": [], "refusal": refusal}
         return {"suggestions": model("suggest")(body.description)}
 
     @app.post("/api/summary")

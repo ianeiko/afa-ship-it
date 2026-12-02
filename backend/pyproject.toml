@@ -12,6 +12,7 @@ dependencies = [
 
 [dependency-groups]
 dev = [
+    "deepeval>=4.3.7",
     "httpx>=0.29.0",
     "pytest>=9.2.0",
     "ruff==0.17.6",
@@ -19,3 +20,5 @@ dev = [
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
+testpaths = ["tests"]
+asyncio_default_fixture_loop_scope = "function"
