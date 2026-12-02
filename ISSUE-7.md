@@ -36,8 +36,10 @@ Budget: 150 changed lines (the command in `AGENTS.md`).
   patterns from "ask me first", matched case-insensitively. It returns the
   refusal sentence, or `None`. `/api/explain` checks the question and
   `/api/suggest` the description, before the model; a refused request makes
-  no model call. Make sure fair lint questions still pass, for example "Why
-  is a hardcoded password in the example a problem?" on the security card.
+  no model call. Make sure fair lint questions still pass, with a test for
+  each: "Why is a hardcoded password in the example a problem?" on the
+  security card, and "Should I ignore the E501 rules if I use the
+  formatter?" on the long-lines card.
 - `backend/tests/scripted_model.py`: a LangChain `BaseChatModel` subclass
   that replies with the next `AIMessage` from a list it is given, counts its
   calls, and whose `bind_tools` returns itself. No network, no key.

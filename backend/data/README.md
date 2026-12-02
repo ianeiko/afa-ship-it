@@ -18,9 +18,10 @@
   - `usedBy`: how many of the surveyed projects make the stricter choice,
     with up to three names. `recommended` is what most of them do, except
     that a rule Ruff turns on by default is never recommended off.
-- `projects.json`: the 26 surveyed projects (repo, config file, commit) and,
-  for every rule beyond Ruff's default, which of them turn it on (indexes
-  into `projects`). Each project's config was resolved by Ruff 0.17.6 itself.
+- `projects.json`: the 26 surveyed projects (repo, config file, commit);
+  for every rule beyond Ruff's default, which of them turn it on (`enabled`,
+  indexes into `projects`); and `default`, the rules Ruff 0.17.6 turns on
+  with no config. Each project's config was resolved by Ruff 0.17.6 itself.
 - `rules.json`: Ruff's own text for every stable rule in the groups the cards
   use, one rule per line. Every rule has its summary; the rules named in a
   card's `rules` also have their full explanation. Rebuild it from

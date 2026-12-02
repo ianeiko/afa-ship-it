@@ -46,8 +46,12 @@ Budget: 150 changed lines (the command in `AGENTS.md`).
 - Summary, in the same file:
   - `build_summarizer(model=None)` returns
     `summarize(picks, config) -> str`: four to six plain sentences on what
-    the config enforces and why, naming the cards' choices, from the picks
-    and the config text. `max_tokens` 500.
+    the config enforces and why, from the picks and the config text. The
+    prompt gives each pick's card question, chosen label and the card's
+    `reason`, and says the config lists only changes from Ruff's default, so
+    a rule with no line in it may still be on. `max_tokens` 2000: this model
+    reasons before it writes, and the reasoning counts against the cap (at
+    500 it used 434 on reasoning and the summary stopped mid-sentence).
   - `POST /api/summary`: `{"picks": {...}}` in (only known card and option
     ids, else 422), `{"summary": "..."}` out. The server builds the config
     text from the picks itself.
@@ -72,6 +76,9 @@ Budget: 150 changed lines (the command in `AGENTS.md`).
   #   34, and the print card suggests flagging print
   curl -s -X POST localhost:8000/api/summary -H 'content-type: application/json' -d '{"picks":{"imports":"a","print":"b"}}'
   #   a few sentences that mention sorted imports and print
+  python3 -c "import json; d=json.load(open('backend/data/cards.json')); print(json.dumps({'picks': {c['id']: c['recommended'] for c in d['cards']}}))" > /tmp/all.json
+  curl -s -X POST localhost:8000/api/summary -H 'content-type: application/json' -d @/tmp/all.json
+  #   four to six sentences for all 34 picks, ending with a full sentence
   python3 -c "import json; print(json.dumps({'description':'x'*1001}))" > /tmp/long.json
   curl -s -o /dev/null -w '%{http_code}\n' -X POST localhost:8000/api/suggest -H 'content-type: application/json' -d @/tmp/long.json
   #   422

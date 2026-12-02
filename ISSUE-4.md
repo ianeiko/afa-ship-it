@@ -44,8 +44,8 @@ Budget: 150 changed lines (the command in `AGENTS.md`).
   - `lookup_rule(code)`: the rule's `name`, `summary` and, if present,
     `explanation` from `rules.json`, or "unknown code";
   - `who_uses(code)`: from `projects.json`, how many of the surveyed projects
-    turn the rule on and their names; for a rule Ruff turns on by default,
-    say so instead.
+    turn the rule on and their names; for a rule in its `default` list (Ruff
+    turns it on with no config), say so instead.
 - The agent: `langchain.agents.create_agent` with both tools and
   `response_format` set to a Pydantic model with `explanation: str` and
   `follow_ups: list[str]` (two or three short questions). The system prompt

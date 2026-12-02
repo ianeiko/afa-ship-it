@@ -57,9 +57,11 @@ Page, in `frontend/`, built from the UI kit in `AGENTS.md`:
   `Button`s with the recommended one marked, the recommended option's
   `reason`, and the code of the option being looked at in a `CodeBlock`
   (Python). Picking an option shows its code and calls `POST /api/config`.
-- An "I don't know" `Button` on the card shows the explanation and the rule
-  codes it names.
-- Right: the config text from the server in a `CodeBlock` (TOML).
+- An "I don't know" `Button` on the card, drawn as a button
+  (`variant="outline"`, never `ghost` or `link`, which read as plain text),
+  shows the explanation and the rule codes it names.
+- Right: the config text from the server in a `CodeBlock` (TOML). Long lines
+  wrap inside the panel instead of running past its edge.
 
 ## Acceptance checks
 
@@ -79,7 +81,7 @@ curl -s localhost:3000/api/cards | head -c 80; echo
 
 - Open http://localhost:3000: the first card shows; picking each option
   changes both the code on the card and the config on the right; "I don't
-  know" shows the reason.
+  know" looks like a button and shows the reason.
 - `grep -rn "extend-select\|ignore =" frontend/app` prints nothing: the page
   never builds a config.
 - Report the changed-line count from `AGENTS.md`.
