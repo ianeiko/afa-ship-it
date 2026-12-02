@@ -89,6 +89,14 @@ suggested pick per card; get a summary of your config at the end.
 > first" questions: (write them here). Run its acceptance checks and fix
 > failures within scope. Then report the changed-line count from AGENTS.md.
 
+**6. [ISSUE-6.md](./ISSUE-6.md): live.** One settings module for the key,
+`vercel.json`, a health route, one deploy. Needs `npm i -g vercel` and
+`vercel login`.
+
+> Read ISSUE-6.md and implement it end to end. My answers to its "ask me
+> first" questions: (write them here). Run its acceptance checks and fix
+> failures within scope. Then report the changed-line count from AGENTS.md.
+
 To see what any step changed:
 
 ```bash
