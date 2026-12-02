@@ -82,6 +82,13 @@ OpenRouter key in `backend/.env` as `OPENROUTER_API_KEY=...` first.
 > first" questions: (write them here). Run its acceptance checks and fix
 > failures within scope. Then report the changed-line count from AGENTS.md.
 
+**5. [ISSUE-5.md](./ISSUE-5.md): assist.** Describe your project and get a
+suggested pick per card; get a summary of your config at the end.
+
+> Read ISSUE-5.md and implement it end to end. My answers to its "ask me
+> first" questions: (write them here). Run its acceptance checks and fix
+> failures within scope. Then report the changed-line count from AGENTS.md.
+
 To see what any step changed:
 
 ```bash
