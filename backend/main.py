@@ -23,7 +23,11 @@ def build_config(cards: dict[str, dict], picks: dict[str, str]) -> str:
     ignore: set[str] = set()
     for card_id, option_id in picks.items():
         card = cards.get(card_id)
-        option = next((o for o in card["options"] if o["id"] == option_id), None) if card else None
+        option = (
+            next((o for o in card["options"] if o["id"] == option_id), None)
+            if card
+            else None
+        )
         if option is None:
             raise HTTPException(404, f"Unknown card or option: {card_id}={option_id}")
         select.update(option["extendSelect"])

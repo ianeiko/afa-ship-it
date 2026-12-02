@@ -1,0 +1,9 @@
+# The app's own happy path: the recommended option of every card.
+line-length = 88
+
+[lint]
+extend-select = ["B", "C4", "E1", "E4", "E7", "E9", "F", "UP", "W"]
+
+[format]
+quote-style = "double"
+docstring-code-format = false
