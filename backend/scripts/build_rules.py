@@ -6,7 +6,7 @@ Run from backend/, with the Ruff version named in data/cards.json:
         | uv run python scripts/build_rules.py > data/rules.json
 
 Keeps stable rules only, from the rule groups the cards use. Every rule keeps
-its summary; only the rules a card shows as examples keep their full text.
+its summary; only the rules a card names in `rules` keep their full text.
 """
 
 import json
@@ -22,7 +22,7 @@ def selectors(cards):
         for option in card["options"]:
             yield from option["extendSelect"]
             yield from option["ignore"]
-        yield from card["example"]["rules"]
+        yield from card["rules"]
 
 
 def matches(code, selector):
@@ -35,7 +35,7 @@ def main():
     rules = [rule for rule in json.load(sys.stdin) if not rule["preview"]]
     wanted = set(selectors(deck["cards"]))
     groups = {r["linter"] for r in rules if any(matches(r["code"], s) for s in wanted)}
-    examples = {code for card in deck["cards"] for code in card["example"]["rules"]}
+    examples = {code for card in deck["cards"] for code in card["rules"]}
     out = []
     for rule in sorted(rules, key=lambda r: r["code"]):
         if rule["linter"] not in groups:
@@ -44,10 +44,11 @@ def main():
         if rule["code"] in examples:
             entry["explanation"] = rule["explanation"]
         out.append(entry)
-    data = {"ruffVersion": deck["ruffVersion"], "rules": out}
-    sys.stdout.write(
-        json.dumps(data, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
-    )
+    # One rule per line: small, and a rule change shows as one changed line.
+    lines = [json.dumps(r, sort_keys=True, ensure_ascii=False) for r in out]
+    body = ",\n".join(lines)
+    version = json.dumps(deck["ruffVersion"])
+    sys.stdout.write(f'{{"ruffVersion": {version}, "rules": [\n{body}\n]}}\n')
 
 
 if __name__ == "__main__":

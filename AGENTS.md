@@ -1,17 +1,33 @@
 # Lint Picker
 
-One page that turns about twelve this-or-that picks into a ready `ruff.toml`.
-`STACK.md` names the stack and why.
+One page that turns 34 this-or-that decisions into a ready `ruff.toml`. A
+model helps: it explains a card, answers follow-ups and suggests picks. Only
+the learner picks. `STACK.md` names the stack and why.
 
 ## Layout
 
 - `backend/`: FastAPI on Python 3.13, run with `uv`. `main.py` holds the app.
-- `backend/data/cards.json`: the decisions. `backend/data/rules.json`: Ruff's
-  own rule text, built by `backend/scripts/build_rules.py`. Never edit
-  `rules.json` by hand; `backend/data/README.md` says how to rebuild it.
+- `backend/data/`: `cards.json` (the decisions), `projects.json` (which
+  popular projects turn which rules on), `rules.json` (Ruff's own rule text).
+  `backend/data/README.md` explains every field. Never edit `rules.json` by
+  hand.
 - `frontend/`: Next.js 16, React 19, Tailwind 4. Read `frontend/AGENTS.md`
   before writing Next.js code: this version differs from older ones.
 - `ISSUE-n.md`: one brief per step.
+
+## UI kit (already installed in `frontend/components/`)
+
+Build the page from these; don't hand-style what they already do, and don't
+edit the files (they are generated: `npx shadcn@latest add ...`).
+
+- shadcn/ui: `Button`, `Card` (`CardHeader`, `CardTitle`, `CardDescription`,
+  `CardContent`, `CardFooter`), `Badge`, `Textarea`, `Separator`,
+  `ScrollArea`, `Tooltip`.
+- AI Elements: `CodeBlock` (Shiki-highlighted; it highlights once, so give it
+  `key={code}` when the code can change), `CodeBlockCopyButton`, `Message`
+  and `MessageContent` (one turn of a conversation), `MessageResponse`
+  (renders the model's Markdown), `Suggestion` and `Suggestions` (clickable
+  chips), `Loader`, `Sources` (`SourcesTrigger`, `SourcesContent`, `Source`).
 
 ## Rules
 
@@ -19,8 +35,8 @@ One page that turns about twelve this-or-that picks into a ready `ruff.toml`.
   gets back; it never builds or edits a config itself.
 - The page reads every card's text from the API, never from a copy in the
   frontend.
-- The model, once there is one, may explain and recommend. It never writes or
-  changes the config.
+- The model may explain, suggest and summarise. It never writes or changes
+  the config.
 - Keys live in `backend/.env`, which git ignores. Refer to a key by its
   variable name; never print its value.
 - Stay inside the issue's scope. If the issue says "ask me first" and the

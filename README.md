@@ -1,15 +1,18 @@
-# Ship it: one live app in six small PRs
+# Ship it: one live app in seven small PRs
 
 Claude writes the code. You pick the stack, set the rules and review every
 diff.
 
-The app is **Lint Picker**: one page that turns about twelve this-or-that
-picks into a ready `ruff.toml` for your Python project. A model explains any
-card you are unsure about; only you pick.
+The app is **Lint Picker**: one page that turns 34 this-or-that decisions
+into a ready `ruff.toml` for your Python project. Each card shows the code
+each choice leads to and how many of 26 popular projects (FastAPI, Pydantic,
+pandas, Ruff itself...) make it. A model explains any card you are unsure
+about, suggests picks from a description of your project, and sums up your
+config. Only you pick.
 
 ```
 page (Next.js) ─ /api ─▶ FastAPI ─▶ builds ruff.toml from your picks
-                            └─ "I don't know" ─▶ agent ─▶ Ruff's own rule text
+                            └─ the agent ─▶ Ruff's rule text, who uses each rule
 ```
 
 ## Setup
@@ -19,9 +22,8 @@ You need [Claude Code](https://code.claude.com/docs/en/setup),
 [Node 22 or newer](https://nodejs.org/en/download),
 [uv](https://docs.astral.sh/uv/getting-started/installation/) and, from
 step 2 on, [jq](https://jqlang.org/download/) (the lint hook reads its input
-with it). Step 4 needs an
-[OpenRouter](https://openrouter.ai/keys) key; step 5 a free
-[Vercel](https://vercel.com) account.
+with it). Step 4 needs an [OpenRouter](https://openrouter.ai/keys) key; step
+6 a free [Vercel](https://vercel.com) account.
 
 ```bash
 cd backend && uv sync && cd ..
@@ -35,9 +37,10 @@ cd backend && uv run uvicorn main:app --reload --port 8000   # terminal 1
 cd frontend && npm run dev                                    # terminal 2
 ```
 
-Open http://localhost:3000. On `main` the page is empty: the steps build it.
+Open http://localhost:3000. On `main` the page has only its title: the steps
+build it.
 
-## The six steps
+## The seven steps
 
 Each step is a brief (`ISSUE-n.md`), a branch (`step-n`) and a pull request
 that shows the diff the prompt below produced. Read the PR before you run
@@ -50,47 +53,10 @@ the prompt and add your answers to the brief's "ask me first" questions:
 git switch -c my-step-2 origin/step-1     # step 1 starts from origin/main
 ```
 
-**1. [ISSUE-1.md](./ISSUE-1.md), [PR #6](https://github.com/ianeiko/afa-ship-it/pull/6): the skeleton.** One card, one config, the
-agent's empty slot.
+**1. [ISSUE-1.md](./ISSUE-1.md): the skeleton.** One card, its code per
+option, one config, the agent's empty slot.
 
 > Read ISSUE-1.md and implement it end to end. My answers to its "ask me
-> first" questions: (write them here). Run its acceptance checks and fix
-> failures within scope. Then report the changed-line count from AGENTS.md.
-
-**2. [ISSUE-2.md](./ISSUE-2.md), [PR #1](https://github.com/ianeiko/afa-ship-it/pull/1): the rules.** Ruff and ESLint config, a hook
-that shows Claude its lint failures, and a project `/verify` skill.
-
-> Read ISSUE-2.md and implement it end to end. My answers to its "ask me
-> first" questions: (write them here). Run its acceptance checks and fix
-> failures within scope. Then report the changed-line count from AGENTS.md.
-
-**3. [ISSUE-3.md](./ISSUE-3.md), [PR #2](https://github.com/ianeiko/afa-ship-it/pull/2): the cards.** The whole deck, back and
-change, the full config, tests that run the real Ruff.
-
-> Read ISSUE-3.md and implement it end to end. My answers to its "ask me
-> first" questions: (write them here). Run its acceptance checks and fix
-> failures within scope. Then report the changed-line count from AGENTS.md.
-
-**4. [ISSUE-4.md](./ISSUE-4.md), [PR #3](https://github.com/ianeiko/afa-ship-it/pull/3): the agent.** "I don't know" explains a card
-from Ruff's own rule text; a box takes follow-up questions. Put your
-OpenRouter key in `backend/.env` as `OPENROUTER_API_KEY=...` first.
-
-> Read ISSUE-4.md and implement it end to end. My answers to its "ask me
-> first" questions: (write them here). Run its acceptance checks and fix
-> failures within scope. Then report the changed-line count from AGENTS.md.
-
-**5. [ISSUE-5.md](./ISSUE-5.md), [PR #4](https://github.com/ianeiko/afa-ship-it/pull/4): live.** One settings module for the key,
-`vercel.json`, a health route, one deploy. Needs `npm i -g vercel` and
-`vercel login`.
-
-> Read ISSUE-5.md and implement it end to end. My answers to its "ask me
-> first" questions: (write them here). Run its acceptance checks and fix
-> failures within scope. Then report the changed-line count from AGENTS.md.
-
-**6. [ISSUE-6.md](./ISSUE-6.md), [PR #5](https://github.com/ianeiko/afa-ship-it/pull/5): checks.** A guardrail before the model,
-tests with a scripted model, one eval with a judge model.
-
-> Read ISSUE-6.md and implement it end to end. My answers to its "ask me
 > first" questions: (write them here). Run its acceptance checks and fix
 > failures within scope. Then report the changed-line count from AGENTS.md.
 

@@ -3,14 +3,15 @@
 ## Goal
 
 Every box of the app exists and is wired, for one card: the page shows the
-first card from the data, a pick returns a `ruff.toml` built by the server,
-and "I don't know" calls the slot where the agent will go.
+first card from the data, each option shows code written in its style, a pick
+returns a `ruff.toml` built by the server, and "I don't know" calls the slot
+where the agent will go.
 
 ## Starting state
 
-`main`: a FastAPI app with no routes (`backend/main.py`), an empty Next.js
-page (`frontend/app/page.tsx`), and the data in `backend/data/`. Read
-`backend/data/README.md` for what a card holds.
+`main`: a FastAPI app with no routes (`backend/main.py`), an empty styled
+page (`frontend/app/page.tsx`), the UI kit listed in `AGENTS.md`, and the
+data in `backend/data/`. Read `backend/data/README.md` for what a card holds.
 
 ## Scope
 
@@ -22,13 +23,16 @@ Budget: 150 changed lines (the command in `AGENTS.md`).
 
 ## Ask me first
 
-1. Before the first pick, does the config panel show the server's config for
+1. Before the first pick, which option's code does the card show: the
+   recommended option's, or both side by side?
+2. Before the first pick, does the config panel show the server's config for
    no picks, or a note saying "pick an option"?
-2. Before the first pick, is the recommended option marked on the card?
 
 ## Build
 
-API, in `backend/` (all JSON):
+API, in `backend/` (all JSON). Build the app in a function,
+`create_app()`, that defines the routes, and keep `app = create_app()` at
+module level for uvicorn: later issues pass things into `create_app`.
 
 | Route | In | Out |
 |---|---|---|
@@ -40,20 +44,22 @@ API, in `backend/` (all JSON):
   written under `[lint]`. Leave `settings` for ISSUE-3. No picks gives a
   valid, near-empty config.
 - `/api/explain` calls `explain(card, question)` in `backend/agent.py`. For
-  now it returns the card's own `reason` and its `example.rules`. A model
-  replaces its body in ISSUE-4, so the page calls it only when the learner
-  presses "I don't know", never on load or on every pick.
+  now it returns the card's own `reason` and its `rules`. A model replaces
+  its body in ISSUE-4, so the page calls it only when the learner presses
+  "I don't know", never on load or on every pick.
 - An unknown card id gets a 404.
 
-Page, in `frontend/`:
+Page, in `frontend/`, built from the UI kit in `AGENTS.md`:
 
 - `next.config.ts` forwards `/api/*` to `http://127.0.0.1:8000/api/*`. The
   page calls relative `/api/...` URLs only.
-- Left: the first card's question, its example code, its two options, and
-  the recommended option's reason. Picking calls `POST /api/config`.
-- Right: the config text from the server.
-- An "I don't know" button under the card shows the explanation and the rule
+- Left, in a `Card`: the first card's question, its two options as
+  `Button`s with the recommended one marked, the recommended option's
+  `reason`, and the code of the option being looked at in a `CodeBlock`
+  (Python). Picking an option shows its code and calls `POST /api/config`.
+- An "I don't know" `Button` on the card shows the explanation and the rule
   codes it names.
+- Right: the config text from the server in a `CodeBlock` (TOML).
 
 ## Acceptance checks
 
@@ -71,8 +77,9 @@ curl -s localhost:3000/api/cards | head -c 80; echo
 #   the same cards, through the page's server
 ```
 
-- Open http://localhost:3000: the first card shows; each option changes the
-  config on the right; "I don't know" shows the reason.
+- Open http://localhost:3000: the first card shows; picking each option
+  changes both the code on the card and the config on the right; "I don't
+  know" shows the reason.
 - `grep -rn "extend-select\|ignore =" frontend/app` prints nothing: the page
   never builds a config.
 - Report the changed-line count from `AGENTS.md`.
