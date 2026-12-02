@@ -1,10 +1,14 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { Textarea } from "@/components/ui/textarea";
 import { CodeBlock, CodeBlockCopyButton } from "@/components/ai-elements/code-block";
+import { Loader } from "@/components/ai-elements/loader";
+import { Message, MessageContent, MessageResponse } from "@/components/ai-elements/message";
+import { Suggestion, Suggestions } from "@/components/ai-elements/suggestion";
 
 type Option = { id: string; label: string; code: string };
 type UsedBy = { count: number; of: number; examples: string[] };
@@ -12,21 +16,24 @@ type LintCard = {
   id: string; question: string; options: Option[]; recommended: string; reason: string;
   rules: string[]; stricter: string; usedBy: UsedBy;
 };
-type Explanation = { explanation: string; rules: string[] };
+type Turn = { role: "user" | "assistant"; content: string; rules?: string[]; followUps?: string[] };
 
 const post = (path: string, body: unknown) =>
   fetch(path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })
-    .then((r) => r.json());
+    .then(async (r) => ({ ok: r.ok, ...(await r.json()) }));
 
 export default function Home() {
   const [cards, setCards] = useState<LintCard[]>([]);
   const [index, setIndex] = useState(0);
   const [picks, setPicks] = useState<Record<string, string>>({});
   const [config, setConfig] = useState("");
-  const [explained, setExplained] = useState<Explanation | null>(null);
+  const [thread, setThread] = useState<Turn[]>([]);
+  const [asking, setAsking] = useState(false);
+  const [draft, setDraft] = useState("");
+  const shownCard = useRef<string | undefined>(undefined);
 
   useEffect(() => {
-    fetch("/api/cards").then((r) => r.json()).then((d) => setCards(d.cards));
+    fetch("/api/cards").then((r) => r.json()).then((d) => { setCards(d.cards); shownCard.current = d.cards[0]?.id; });
     post("/api/config", { picks: {} }).then((d) => setConfig(d.config));
   }, []);
 
@@ -42,7 +49,8 @@ export default function Home() {
 
   function go(to: number) {
     setIndex(to);
-    setExplained(null);
+    shownCard.current = cards[to]?.id;
+    setThread([]);
   }
 
   function takeRecommended() {
@@ -50,8 +58,19 @@ export default function Home() {
     go(cards.length);
   }
 
-  async function dontKnow() {
-    if (card) setExplained(await post("/api/explain", { cardId: card.id }));
+  async function ask(question?: string) {
+    if (!card || asking) return;
+    const asked: Turn[] = question ? [...thread, { role: "user", content: question }] : [];
+    const history = thread.slice(-6).map(({ role, content }) => ({ role, content: content.slice(0, 2000) }));
+    setThread(asked);
+    setDraft("");
+    setAsking(true);
+    const d = await post("/api/explain", question ? { cardId: card.id, question, history } : { cardId: card.id });
+    const reply: Turn = d.ok
+      ? { role: "assistant", content: d.explanation, rules: d.rules, followUps: d.follow_ups }
+      : { role: "assistant", content: typeof d.detail === "string" ? d.detail : "That question could not be asked." };
+    setAsking(false);
+    if (shownCard.current === card.id) setThread([...asked, reply]);
   }
 
   const shown = card?.options.find((o) => o.id === (picked ?? card.recommended));
@@ -99,19 +118,35 @@ export default function Home() {
                 {card.rules.map((r) => <Badge key={r} variant="outline">{r}</Badge>)}
               </div>
               <CodeBlock key={shown.code} code={shown.code} language="python" />
-              {explained && (
+              {thread.map((t, i) => (
+                <Message key={i} from={t.role}>
+                  <MessageContent>
+                    <MessageResponse>{t.content}</MessageResponse>
+                    {t.rules && t.rules.length > 0 && (
+                      <div className="flex flex-wrap items-center gap-2 text-muted-foreground">
+                        Looked up: {t.rules.map((r) => <Badge key={r} variant="outline">{r}</Badge>)}
+                      </div>
+                    )}
+                  </MessageContent>
+                </Message>
+              ))}
+              {asking && <Loader />}
+              {thread.length > 0 && !asking && (
                 <div className="space-y-2">
-                  <p>{explained.explanation}</p>
-                  <div className="flex gap-2">
-                    {explained.rules.map((r) => <Badge key={r} variant="outline">{r}</Badge>)}
-                  </div>
+                  <Suggestions>
+                    {thread.at(-1)?.followUps?.map((f) => <Suggestion key={f} suggestion={f} onClick={ask} />)}
+                  </Suggestions>
+                  <form className="flex gap-2" onSubmit={(e) => { e.preventDefault(); if (draft.trim()) ask(draft.trim()); }}>
+                    <Textarea value={draft} maxLength={500} placeholder="Ask a follow-up" onChange={(e) => setDraft(e.target.value)} />
+                    <Button type="submit" disabled={!draft.trim()}>Ask</Button>
+                  </form>
                 </div>
               )}
             </CardContent>
             <CardFooter className="flex flex-wrap gap-2">
               <Button variant="outline" disabled={index === 0} onClick={() => go(index - 1)}>Back</Button>
               <Button disabled={!picked} onClick={() => go(index + 1)}>Next</Button>
-              <Button variant="outline" onClick={dontKnow}>I don&apos;t know</Button>
+              <Button variant="outline" disabled={asking} onClick={() => ask()}>I don&apos;t know</Button>
               <Button variant="ghost" onClick={takeRecommended}>Take the recommended for the rest</Button>
             </CardFooter>
           </Card>

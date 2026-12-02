@@ -1,10 +1,12 @@
 import json
+import os
 from pathlib import Path
+from typing import Literal
 
 from fastapi import FastAPI, HTTPException
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
-from agent import explain
+from agent import Explain, build_explainer
 
 DATA = Path(__file__).parent / "data"
 
@@ -13,9 +15,15 @@ class ConfigRequest(BaseModel):
     picks: dict[str, str] = {}
 
 
+class Turn(BaseModel):
+    role: Literal["user", "assistant"]
+    content: str = Field(max_length=2000)
+
+
 class ExplainRequest(BaseModel):
     cardId: str
-    question: str | None = None
+    question: str | None = Field(None, max_length=500)
+    history: list[Turn] = Field([], max_length=6)
 
 
 def build_config(cards: dict[str, dict], picks: dict[str, str]) -> str:
@@ -58,8 +66,9 @@ def _key(key: str) -> str:
     return key if bare else json.dumps(key)
 
 
-def create_app() -> FastAPI:
+def create_app(explainer: Explain | None = None) -> FastAPI:
     app = FastAPI(title="Lint Picker")
+    built: list[Explain] = [explainer] if explainer else []
     cards = json.loads((DATA / "cards.json").read_text())["cards"]
     by_id = {card["id"]: card for card in cards}
 
@@ -76,7 +85,14 @@ def create_app() -> FastAPI:
         card = by_id.get(body.cardId)
         if card is None:
             raise HTTPException(404, f"Unknown card: {body.cardId}")
-        return explain(card, body.question)
+        if not built:
+            if not os.environ.get("OPENROUTER_API_KEY"):
+                raise HTTPException(
+                    503, "The explainer needs OPENROUTER_API_KEY in backend/.env"
+                )
+            built.append(build_explainer())
+        history = [turn.model_dump() for turn in body.history]
+        return built[0](card, body.question, history)
 
     return app
 
