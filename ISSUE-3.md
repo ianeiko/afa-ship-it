@@ -42,9 +42,10 @@ Budget: 150 changed lines (the command in `AGENTS.md`).
   "1 of 34" style progress. The card shows the code of the option being
   looked at (as step 1 does), its `rules` as `Badge`s, and its `usedBy`:
   "19 of 26 projects choose this, including fastapi, pydantic, pandas" next
-  to the stricter option. Picking moves to the next card; going back shows
-  the earlier pick and lets you change it. Picks live in the page's state;
-  every change sends all picks to `POST /api/config`.
+  to the stricter option. Picking an option shows its code and records the
+  pick; Next moves on (enabled once the card has a pick) and Back returns,
+  showing the earlier pick to change. Picks live in the page's state; every
+  change sends all picks to `POST /api/config`.
 - A "Take the recommended for the rest" `Button` picks the recommended
   option on every card not yet picked and jumps to the end.
 - A "Copy" button on the config (`CodeBlockCopyButton`).
