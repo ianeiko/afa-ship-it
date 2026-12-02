@@ -16,8 +16,10 @@ page (Next.js) ─ /api ─▶ FastAPI ─▶ builds ruff.toml from your picks
 
 You need [Claude Code](https://code.claude.com/docs/en/setup),
 [git](https://git-scm.com/downloads),
-[Node 22 or newer](https://nodejs.org/en/download) and
-[uv](https://docs.astral.sh/uv/getting-started/installation/). Step 4 needs an
+[Node 22 or newer](https://nodejs.org/en/download),
+[uv](https://docs.astral.sh/uv/getting-started/installation/) and, from
+step 2 on, [jq](https://jqlang.org/download/) (the lint hook reads its input
+with it). Step 4 needs an
 [OpenRouter](https://openrouter.ai/keys) key; step 5 a free
 [Vercel](https://vercel.com) account.
 
@@ -41,8 +43,12 @@ Each step is a brief (`ISSUE-n.md`), a branch (`step-n`) and a pull request
 that shows the diff the prompt below produced. Read the PR before you run
 the step yourself: exploring the diff is the point.
 
-To run a step, start `claude` in this folder on the branch before it, paste
-the prompt and add your answers to the brief's "ask me first" questions.
+To run a step yourself, branch from the step before it, start `claude`, paste
+the prompt and add your answers to the brief's "ask me first" questions:
+
+```bash
+git switch -c my-step-2 origin/step-1     # step 1 starts from origin/main
+```
 
 **1. [ISSUE-1.md](./ISSUE-1.md): the skeleton.** One card, one config, the
 agent's empty slot.
@@ -91,5 +97,5 @@ tests with a scripted model, one eval with a judge model.
 To see what any step changed:
 
 ```bash
-git diff step-1 step-2 -- . ':!backend/uv.lock' ':!frontend/package-lock.json'
+git diff origin/step-1 origin/step-2 -- . ':!backend/uv.lock' ':!frontend/package-lock.json'
 ```

@@ -10,6 +10,6 @@
 | Model | One chat model through OpenRouter, named in an environment variable | One key, any model; change it without a code change | A provider's own SDK (ties the code to one vendor) | step 4 |
 | Host | Vercel, one project with two services | The page and the API deploy together from one repo | Two hosts, one per service | step 5 |
 | Guardrail | A small check in code before the model call | A refused request costs nothing and is easy to test | A guardrail framework (heavy for one rule) | step 6 |
-| Eval | One DeepEval file with a judge model through OpenRouter | Checks the explanations, not just that code runs | Hand-graded answers | step 6 |
+| Eval | One DeepEval file with a judge model through OpenRouter | Scores what tests cannot: whether an explanation sticks to Ruff's text | Hand-graded answers | step 6 |
 
 Later, if you need it: LangSmith for traces of each model call.
