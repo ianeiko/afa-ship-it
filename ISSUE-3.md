@@ -43,7 +43,7 @@ Budget: 150 changed lines (the command in `AGENTS.md`).
   looked at (as step 1 does), its `rules` as `Badge`s, and its `usedBy`:
   "19 of 26 projects choose this, including fastapi, pydantic, pandas" next
   to the stricter option. Picking an option shows its code and records the
-  pick; Next moves on (enabled once the card has a pick) and Back returns,
+  pick; Next goes to the next card (enabled once this one has a pick) and Back returns,
   showing the earlier pick to change. Picks live in the page's state; every
   change sends all picks to `POST /api/config`.
 - A "Take the recommended for the rest" `Button` picks the recommended
