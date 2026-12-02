@@ -16,6 +16,7 @@ type LintCard = {
   id: string; question: string; options: Option[]; recommended: string; reason: string;
   rules: string[]; stricter: string; usedBy: UsedBy;
 };
+type Suggested = { cardId: string; option: string; why: string };
 type Turn = { role: "user" | "assistant"; content: string; rules?: string[]; followUps?: string[] };
 
 const post = (path: string, body: unknown) =>
@@ -30,6 +31,11 @@ export default function Home() {
   const [thread, setThread] = useState<Turn[]>([]);
   const [asking, setAsking] = useState(false);
   const [draft, setDraft] = useState("");
+  const [started, setStarted] = useState(false);
+  const [project, setProject] = useState("");
+  const [suggested, setSuggested] = useState<Record<string, Suggested>>({});
+  const [summary, setSummary] = useState("");
+  const [waiting, setWaiting] = useState(false);
   const shownCard = useRef<string | undefined>(undefined);
 
   useEffect(() => {
@@ -43,6 +49,7 @@ export default function Home() {
 
   async function update(next: Record<string, string>) {
     setPicks(next);
+    setSummary("");
     const d = await post("/api/config", { picks: next });
     setConfig(d.config);
   }
@@ -73,6 +80,23 @@ export default function Home() {
     if (shownCard.current === card.id) setThread([...asked, reply]);
   }
 
+  async function suggest() {
+    setWaiting(true);
+    const d = await post("/api/suggest", { description: project.trim() });
+    setWaiting(false);
+    if (!d.ok) return setSummary(typeof d.detail === "string" ? d.detail : "No suggestions this time.");
+    setSuggested(Object.fromEntries(d.suggestions.map((x: Suggested) => [x.cardId, x])));
+    setStarted(true);
+  }
+
+  async function explainConfig() {
+    setWaiting(true);
+    const d = await post("/api/summary", { picks });
+    setWaiting(false);
+    setSummary(d.ok ? d.summary : typeof d.detail === "string" ? d.detail : "No summary this time.");
+  }
+
+  const hint = card && suggested[card.id];
   const shown = card?.options.find((o) => o.id === (picked ?? card.recommended));
 
   return (
@@ -84,13 +108,30 @@ export default function Home() {
         </p>
       </header>
       <div className="grid gap-6 md:grid-cols-2">
+        {!started && cards.length > 0 && (
+          <Card>
+            <CardHeader>
+              <CardTitle>Describe your project</CardTitle>
+              <CardDescription>The model suggests a pick for every card. You still pick.</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <Textarea value={project} maxLength={1000} placeholder="Describe your project" onChange={(e) => setProject(e.target.value)} />
+            </CardContent>
+            <CardFooter className="flex gap-2">
+              <Button disabled={!project.trim() || waiting} onClick={suggest}>Suggest picks</Button>
+              <Button variant="outline" disabled={waiting} onClick={() => setStarted(true)}>Skip</Button>
+              {waiting && <Loader />}
+            </CardFooter>
+          </Card>
+        )}
         {done && (
           <div className="flex items-center gap-4 md:col-span-2">
             <p>Done: all {cards.length} cards picked. Go back to change any, or copy the config.</p>
             <Button variant="outline" onClick={() => go(index - 1)}>Back</Button>
+            <Button disabled={waiting} onClick={explainConfig}>Explain my config</Button>
           </div>
         )}
-        {card && shown && (
+        {started && card && shown && (
           <Card>
             <CardHeader>
               <CardDescription>{index + 1} of {cards.length}</CardDescription>
@@ -104,6 +145,7 @@ export default function Home() {
                     <Button variant={o.id === picked ? "default" : "outline"} onClick={() => update({ ...picks, [card.id]: o.id })}>
                       {o.label}
                       {o.id === card.recommended && <Badge variant="secondary">Recommended</Badge>}
+                      {o.id === hint?.option && <Badge variant="outline">Suggested for you</Badge>}
                     </Button>
                     {o.id === card.stricter && (
                       <p className="text-sm text-muted-foreground">
@@ -114,6 +156,7 @@ export default function Home() {
                   </div>
                 ))}
               </div>
+              {hint && <p className="text-sm">Suggested for you: {hint.why}</p>}
               <div className="flex flex-wrap gap-2">
                 {card.rules.map((r) => <Badge key={r} variant="outline">{r}</Badge>)}
               </div>
@@ -157,6 +200,12 @@ export default function Home() {
             <CodeBlock key={config} code={config} language="toml" className="[&_pre]:whitespace-pre-wrap [&_pre]:break-all">
               <CodeBlockCopyButton aria-label="Copy" />
             </CodeBlock>
+          )}
+          {waiting && done && <Loader />}
+          {summary && (
+            <Message from="assistant">
+              <MessageContent><MessageResponse>{summary}</MessageResponse></MessageContent>
+            </Message>
           )}
         </section>
       </div>

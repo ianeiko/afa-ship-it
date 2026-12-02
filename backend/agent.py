@@ -18,13 +18,13 @@ RULES = {r["code"]: r for r in json.loads((DATA / "rules.json").read_text())["ru
 PROJECTS = json.loads((DATA / "projects.json").read_text())
 
 
-def chat_model() -> ChatOpenAI:
+def chat_model(max_tokens: int = 600) -> ChatOpenAI:
     return ChatOpenAI(
         model=os.environ.get("OPENROUTER_MODEL", "openai/gpt-6-luna"),
         api_key=os.environ["OPENROUTER_API_KEY"],
         base_url="https://openrouter.ai/api/v1",
         temperature=0,
-        max_tokens=600,
+        max_tokens=max_tokens,
         extra_body={"reasoning": {"effort": "low"}},
     )
 

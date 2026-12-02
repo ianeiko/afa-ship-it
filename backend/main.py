@@ -1,12 +1,14 @@
 import json
 import os
+from collections.abc import Callable
 from pathlib import Path
 from typing import Literal
 
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
-from agent import Explain, build_explainer
+from agent import build_explainer
+from assist import build_suggester, build_summarizer
 
 DATA = Path(__file__).parent / "data"
 
@@ -24,6 +26,10 @@ class ExplainRequest(BaseModel):
     cardId: str
     question: str | None = Field(None, max_length=500)
     history: list[Turn] = Field([], max_length=6)
+
+
+class SuggestRequest(BaseModel):
+    description: str = Field(min_length=1, max_length=1000)
 
 
 def build_config(cards: dict[str, dict], picks: dict[str, str]) -> str:
@@ -66,9 +72,14 @@ def _key(key: str) -> str:
     return key if bare else json.dumps(key)
 
 
-def create_app(explainer: Explain | None = None) -> FastAPI:
+def create_app(explainer=None, suggester=None, summarizer=None) -> FastAPI:
     app = FastAPI(title="Lint Picker")
-    built: list[Explain] = [explainer] if explainer else []
+    given = {"explain": explainer, "suggest": suggester, "summary": summarizer}
+    builders = {
+        "explain": build_explainer,
+        "suggest": build_suggester,
+        "summary": build_summarizer,
+    }
     cards = json.loads((DATA / "cards.json").read_text())["cards"]
     by_id = {card["id"]: card for card in cards}
 
@@ -85,14 +96,34 @@ def create_app(explainer: Explain | None = None) -> FastAPI:
         card = by_id.get(body.cardId)
         if card is None:
             raise HTTPException(404, f"Unknown card: {body.cardId}")
-        if not built:
+        history = [turn.model_dump() for turn in body.history]
+        return model("explain")(card, body.question, history)
+
+    @app.post("/api/suggest")
+    def post_suggest(body: SuggestRequest) -> dict:
+        return {"suggestions": model("suggest")(body.description)}
+
+    @app.post("/api/summary")
+    def post_summary(body: ConfigRequest) -> dict:
+        for card_id, option_id in body.picks.items():
+            if not any(
+                o["id"] == option_id for o in by_id.get(card_id, {}).get("options", [])
+            ):
+                raise HTTPException(
+                    422, f"Unknown card or option: {card_id}={option_id}"
+                )
+        config = build_config(by_id, body.picks)
+        return {"summary": model("summary")(body.picks, config)}
+
+    def model(name: str) -> Callable:
+        """The given model for a route, else one built on first use."""
+        if given[name] is None:
             if not os.environ.get("OPENROUTER_API_KEY"):
                 raise HTTPException(
-                    503, "The explainer needs OPENROUTER_API_KEY in backend/.env"
+                    503, f"/api/{name} needs OPENROUTER_API_KEY in backend/.env"
                 )
-            built.append(build_explainer())
-        history = [turn.model_dump() for turn in body.history]
-        return built[0](card, body.question, history)
+            given[name] = builders[name]()
+        return given[name]
 
     return app
 
