@@ -65,6 +65,14 @@ change, the full config, tests that run the real Ruff.
 > first" questions: (write them here). Run its acceptance checks and fix
 > failures within scope. Then report the changed-line count from AGENTS.md.
 
+**4. [ISSUE-4.md](./ISSUE-4.md): the agent.** "I don't know" explains a card
+from Ruff's own rule text; a box takes follow-up questions. Put your
+OpenRouter key in `backend/.env` as `OPENROUTER_API_KEY=...` first.
+
+> Read ISSUE-4.md and implement it end to end. My answers to its "ask me
+> first" questions: (write them here). Run its acceptance checks and fix
+> failures within scope. Then report the changed-line count from AGENTS.md.
+
 To see what any step changed:
 
 ```bash
