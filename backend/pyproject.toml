@@ -1,16 +1,9 @@
 [project]
-name = "helpdesk-backend"
+name = "lint-picker"
 version = "0.1.0"
-description = "Handbook helpdesk: a FastAPI agent that answers staff questions from a handbook"
+description = "Lint Picker API: turns this-or-that picks into a ruff.toml"
 requires-python = ">=3.13,<3.14"
 dependencies = [
     "fastapi>=0.165.0",
-    "langchain-text-splitters>=1.2.0",
-    "langchain[openai]>=1.4,<2",
-    "langgraph>=1.2.24",
-    "numpy>=2.5.5",
-    "openai>=3,<4",
-    "pydantic>=2.14.4",
-    "python-dotenv>=1.2.4",
     "uvicorn>=0.55.0",
 ]

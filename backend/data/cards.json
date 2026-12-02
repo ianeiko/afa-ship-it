@@ -1,0 +1,431 @@
+{
+  "ruffVersion": "0.17.6",
+  "about": "Every recommendation and rule-set membership below comes from Ruff's own docs and rule export at version 0.17.6. Each card's 'source' names the page. Options add to Ruff's default rule set: a config with no picks is Ruff's default.",
+  "ruleSets": {
+    "ruff-default": "Ruff 0.17.6's default rule set (no select in the config). docs/tutorial.md, 'Rule Selection': 'the default rule set is a great place to start'.",
+    "ruff-docs-starter": "The set docs/linter.md, 'Rule selection', gives as 'some of the most popular rules (without being too pedantic)': E, F, UP, B, SIM, I."
+  },
+  "cards": [
+    {
+      "id": "imports",
+      "question": "Sort imports automatically?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Sort them",
+          "extendSelect": [],
+          "ignore": [],
+          "settings": {}
+        },
+        {
+          "id": "b",
+          "label": "Leave the order alone",
+          "extendSelect": [],
+          "ignore": [
+            "I001"
+          ],
+          "settings": {}
+        }
+      ],
+      "stricter": "a",
+      "example": {
+        "rules": [
+          "I001"
+        ],
+        "code": "import sys\nimport os\n\nSEPARATOR = os.sep\nARGS = sys.argv\n"
+      },
+      "recommended": "a",
+      "reason": "It is in Ruff's default and in the docs' starter set, and `ruff check --fix` sorts them for you.",
+      "includedIn": [
+        "ruff-default",
+        "ruff-docs-starter"
+      ],
+      "source": "docs/tutorial.md 'Rule Selection'; docs/linter.md 'Rule selection'; rule I001"
+    },
+    {
+      "id": "print",
+      "question": "Allow `print`?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Allow it",
+          "extendSelect": [],
+          "ignore": [],
+          "settings": {}
+        },
+        {
+          "id": "b",
+          "label": "Flag it",
+          "extendSelect": [
+            "T20"
+          ],
+          "ignore": [],
+          "settings": {}
+        }
+      ],
+      "stricter": "b",
+      "example": {
+        "rules": [
+          "T201"
+        ],
+        "code": "def total(prices):\n    print(\"prices:\", prices)\n    return sum(prices)\n"
+      },
+      "recommended": "b",
+      "reason": "In a server, `print` is usually leftover debugging; Ruff's rule text says to remove it from production code and use `logging` instead.",
+      "includedIn": [],
+      "source": "rule T201 'Why is this bad?'; docs/linter.md 'Trying out categories' (restriction rules: pick them one at a time)"
+    },
+    {
+      "id": "line-length",
+      "question": "Line length 88 or 100?",
+      "options": [
+        {
+          "id": "a",
+          "label": "88",
+          "extendSelect": [],
+          "ignore": [],
+          "settings": {
+            "line-length": 88
+          }
+        },
+        {
+          "id": "b",
+          "label": "100",
+          "extendSelect": [],
+          "ignore": [],
+          "settings": {
+            "line-length": 100
+          }
+        }
+      ],
+      "stricter": "a",
+      "example": {
+        "rules": [
+          "E501"
+        ],
+        "code": "message = \"Your config is ready. Copy it into ruff.toml at the root of your project and run ruff.\"\n"
+      },
+      "recommended": "a",
+      "reason": "88 is Ruff's default, the same as Black, so formatted code from most projects already fits.",
+      "includedIn": [
+        "ruff-default"
+      ],
+      "source": "docs/configuration.md default settings ('Same as Black. line-length = 88')"
+    },
+    {
+      "id": "long-lines",
+      "question": "Flag lines over the limit, or leave them to the formatter?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Leave them to the formatter",
+          "extendSelect": [],
+          "ignore": [],
+          "settings": {}
+        },
+        {
+          "id": "b",
+          "label": "Flag them",
+          "extendSelect": [
+            "E501"
+          ],
+          "ignore": [],
+          "settings": {}
+        }
+      ],
+      "stricter": "b",
+      "example": {
+        "rules": [
+          "E501"
+        ],
+        "code": "message = \"Your config is ready. Copy it into ruff.toml at the root of your project and run ruff.\"\n"
+      },
+      "recommended": "a",
+      "reason": "Ruff's default leaves out rules that overlap with a formatter, and `ruff format` only makes a best-effort attempt at the limit, so E501 can flag code the formatter wrote.",
+      "includedIn": [
+        "ruff-docs-starter"
+      ],
+      "source": "docs/tutorial.md 'Configuration' (E501 example); docs/formatter.md 'Conflicting lint rules'"
+    },
+    {
+      "id": "docstrings",
+      "question": "Require docstrings?",
+      "options": [
+        {
+          "id": "a",
+          "label": "No",
+          "extendSelect": [],
+          "ignore": [],
+          "settings": {}
+        },
+        {
+          "id": "b",
+          "label": "Yes, Google style",
+          "extendSelect": [
+            "D"
+          ],
+          "ignore": [],
+          "settings": {
+            "lint.pydocstyle.convention": "google"
+          }
+        }
+      ],
+      "stricter": "b",
+      "example": {
+        "rules": [
+          "D100",
+          "D103"
+        ],
+        "code": "def total(prices):\n    return sum(prices)\n"
+      },
+      "recommended": "a",
+      "reason": "The missing-docstring rules are in Ruff's `pedantic` category, which the docs say to pick from rule by rule rather than switch on whole.",
+      "includedIn": [],
+      "source": "docs/linter.md 'Trying out categories'; docs/faq.md 'Does Ruff support NumPy- or Google-style docstrings?'; rule D103 category"
+    },
+    {
+      "id": "annotations",
+      "question": "Require type annotations on every function?",
+      "options": [
+        {
+          "id": "a",
+          "label": "No",
+          "extendSelect": [],
+          "ignore": [],
+          "settings": {}
+        },
+        {
+          "id": "b",
+          "label": "Yes",
+          "extendSelect": [
+            "ANN"
+          ],
+          "ignore": [],
+          "settings": {}
+        }
+      ],
+      "stricter": "b",
+      "example": {
+        "rules": [
+          "ANN001",
+          "ANN201"
+        ],
+        "code": "def total(prices):\n    return sum(prices)\n"
+      },
+      "recommended": "a",
+      "reason": "These rules are in Ruff's `pedantic` category; a type checker is the usual place to demand types.",
+      "includedIn": [],
+      "source": "docs/linter.md 'Trying out categories'; rule ANN001 category"
+    },
+    {
+      "id": "call-in-defaults",
+      "question": "Flag function calls in argument defaults?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Flag them",
+          "extendSelect": [],
+          "ignore": [],
+          "settings": {}
+        },
+        {
+          "id": "b",
+          "label": "Allow them",
+          "extendSelect": [],
+          "ignore": [
+            "B008"
+          ],
+          "settings": {}
+        }
+      ],
+      "stricter": "a",
+      "example": {
+        "rules": [
+          "B008"
+        ],
+        "code": "import time\n\n\ndef log(message, at=time.time()):\n    return f\"{at}: {message}\"\n"
+      },
+      "recommended": "a",
+      "reason": "The default runs once, when the function is defined, not on each call. FastAPI code that hits this can use `Annotated` instead, as Ruff's FAST002 rule suggests.",
+      "includedIn": [
+        "ruff-default",
+        "ruff-docs-starter"
+      ],
+      "source": "rule B008 'Why is this bad?'; rule FAST002"
+    },
+    {
+      "id": "blind-except",
+      "question": "Allow `except Exception:`?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Flag it",
+          "extendSelect": [],
+          "ignore": [],
+          "settings": {}
+        },
+        {
+          "id": "b",
+          "label": "Allow it",
+          "extendSelect": [],
+          "ignore": [
+            "BLE001"
+          ],
+          "settings": {}
+        }
+      ],
+      "stricter": "a",
+      "example": {
+        "rules": [
+          "BLE001"
+        ],
+        "code": "def read(path):\n    try:\n        return open(path).read()\n    except Exception:\n        return \"\"\n"
+      },
+      "recommended": "a",
+      "reason": "It is in Ruff's default (`suspicious` category): catching everything hides bugs you meant to see.",
+      "includedIn": [
+        "ruff-default"
+      ],
+      "source": "rule BLE001 'Why is this bad?'; docs/linter.md 'Rule categories'"
+    },
+    {
+      "id": "security",
+      "question": "Turn on the security checks?",
+      "options": [
+        {
+          "id": "a",
+          "label": "No",
+          "extendSelect": [],
+          "ignore": [],
+          "settings": {}
+        },
+        {
+          "id": "b",
+          "label": "Yes, but allow `assert` in tests",
+          "extendSelect": [
+            "S"
+          ],
+          "ignore": [],
+          "settings": {
+            "lint.per-file-ignores": {
+              "tests/**": [
+                "S101"
+              ]
+            }
+          }
+        }
+      ],
+      "stricter": "b",
+      "example": {
+        "rules": [
+          "S105"
+        ],
+        "code": "API_KEY = \"sk-live-123\"\npassword = \"hunter2\"\n"
+      },
+      "recommended": "b",
+      "reason": "An app that holds an API key is security-conscious, and for those projects the docs say you will likely want the security rules. They are noisy, so tests keep `assert` (S101).",
+      "includedIn": [],
+      "source": "docs/linter.md 'Trying out categories' (security); rule S101"
+    },
+    {
+      "id": "todos",
+      "question": "Flag TODO comments?",
+      "options": [
+        {
+          "id": "a",
+          "label": "No",
+          "extendSelect": [],
+          "ignore": [],
+          "settings": {}
+        },
+        {
+          "id": "b",
+          "label": "Yes",
+          "extendSelect": [
+            "FIX"
+          ],
+          "ignore": [],
+          "settings": {}
+        }
+      ],
+      "stricter": "b",
+      "example": {
+        "rules": [
+          "FIX002"
+        ],
+        "code": "# TODO: handle an empty list\ndef total(prices):\n    return sum(prices)\n"
+      },
+      "recommended": "a",
+      "reason": "These rules are in Ruff's `pedantic` category; a TODO is often the honest note to leave.",
+      "includedIn": [],
+      "source": "docs/linter.md 'Trying out categories'; rule FIX002 category"
+    },
+    {
+      "id": "pathlib",
+      "question": "Prefer `pathlib` over `os.path` and `open()`?",
+      "options": [
+        {
+          "id": "a",
+          "label": "No",
+          "extendSelect": [],
+          "ignore": [],
+          "settings": {}
+        },
+        {
+          "id": "b",
+          "label": "Yes",
+          "extendSelect": [
+            "PTH"
+          ],
+          "ignore": [],
+          "settings": {}
+        }
+      ],
+      "stricter": "b",
+      "example": {
+        "rules": [
+          "PTH118",
+          "PTH123"
+        ],
+        "code": "import os\n\n\ndef read(folder):\n    with open(os.path.join(folder, \"rules.json\")) as f:\n        return f.read()\n"
+      },
+      "recommended": "a",
+      "reason": "Most of these rules are in Ruff's `pedantic` category; switch them on if your team has agreed on `pathlib`.",
+      "includedIn": [],
+      "source": "docs/linter.md 'Trying out categories'; rule PTH123 category"
+    },
+    {
+      "id": "commented-out-code",
+      "question": "Flag commented-out code?",
+      "options": [
+        {
+          "id": "a",
+          "label": "No",
+          "extendSelect": [],
+          "ignore": [],
+          "settings": {}
+        },
+        {
+          "id": "b",
+          "label": "Yes",
+          "extendSelect": [
+            "ERA"
+          ],
+          "ignore": [],
+          "settings": {}
+        }
+      ],
+      "stricter": "b",
+      "example": {
+        "rules": [
+          "ERA001"
+        ],
+        "code": "def total(prices):\n    # return sum(p for p in prices if p > 0)\n    return sum(prices)\n"
+      },
+      "recommended": "a",
+      "reason": "ERA001 is in Ruff's `pedantic` category and its own text warns of false positives.",
+      "includedIn": [],
+      "source": "docs/linter.md 'Trying out categories'; rule ERA001"
+    }
+  ]
+}

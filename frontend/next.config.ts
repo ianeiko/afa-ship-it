@@ -1,10 +1,7 @@
 import type { NextConfig } from "next";
 
-// Local development only: forward /api to the FastAPI server. On Vercel the
-// project's own routing sends /api to the back end before Next.js sees it.
-const backend = process.env.BACKEND_URL ?? "http://127.0.0.1:8000";
-
 const nextConfig: NextConfig = {
+  /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
@@ -14,9 +11,6 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
-  },
-  async rewrites() {
-    return [{ source: "/api/:path*", destination: `${backend}/api/:path*` }];
   },
 };
 

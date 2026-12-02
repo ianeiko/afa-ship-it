@@ -1,48 +1,45 @@
-# Handbook helpdesk
+# Lint Picker
 
-A chat app that answers staff questions from a small company handbook. A
-FastAPI back end runs a LangChain agent; a Next.js page talks to it with the
-AI SDK's `useChat`. The repo starts as a working prototype. The `ISSUE-*.md`
-files take it to a live deployment, one step at a time.
+One page that turns about twelve this-or-that picks into a ready `ruff.toml`.
+`STACK.md` names the stack and why.
 
-## Map
+## Layout
 
-- `backend/main.py`: the API. `POST /api/chat` streams an answer,
-  `GET /api/chat/{id}` returns a stored conversation.
-- `backend/helpdesk/agent.py`: the agent (model, search tool, memory).
-- `backend/helpdesk/knowledge.py`: loads `backend/handbook/*.md` and searches it.
-- `backend/helpdesk/ui_stream.py`: turns the agent's stream into the format
-  `useChat` reads. Do not change the stream format without reading
-  https://ai-sdk.dev/docs/ai-sdk-ui/stream-protocol.
-- `frontend/`: the page (`components/chat.tsx`). `next.config.ts` forwards
-  `/api` to the back end in local development.
-- `scripts/check.sh`: is this machine ready? `scripts/smoke.py`: is the
-  running app doing its job?
-
-## Commands
-
-```bash
-cd backend && uv run uvicorn main:app --reload     # API on :8000
-cd frontend && npm run dev                         # page on :3000
-python3 scripts/smoke.py                           # check the running app
-```
+- `backend/`: FastAPI on Python 3.13, run with `uv`. `main.py` holds the app.
+- `backend/data/cards.json`: the decisions. `backend/data/rules.json`: Ruff's
+  own rule text, built by `backend/scripts/build_rules.py`. Never edit
+  `rules.json` by hand; `backend/data/README.md` says how to rebuild it.
+- `frontend/`: Next.js 16, React 19, Tailwind 4. Read `frontend/AGENTS.md`
+  before writing Next.js code: this version differs from older ones.
+- `ISSUE-n.md`: one brief per step.
 
 ## Rules
 
-- Never print, log or commit a secret. Refer to a key by its variable name.
-  `backend/.env` is local only and ignored by git. Exception details go to
-  the server log and never to the browser.
-- Every model call goes through OpenRouter (`https://openrouter.ai/api/v1`)
-  with an OpenAI-compatible client: the chat model, embeddings, the
-  guardrail model and the eval judge.
-- The libraries here are newer than your training data. Before writing code
-  against LangChain, LangGraph, NeMo Guardrails, DeepEval, the AI SDK, Next.js
-  or the Vercel CLI, read current docs: the installed skills
-  (`langchain-build-agent`, `langchain-agent-tracing`, `deepeval`), Context7,
-  the installed package, or `frontend/node_modules/next/dist/docs/`. Do not
-  write an API from memory.
-- Tests must pass with no API key, no database and no network.
-- Each `ISSUE-*.md` lists facts that were found by running the code. Follow
-  them; they are there because the obvious approach failed.
-- Stay inside the issue you were given. Stop and ask when you need a login,
-  a secret or a product decision.
+- The server builds the config. The page sends picks and shows the text it
+  gets back; it never builds or edits a config itself.
+- The page reads every card's text from the API, never from a copy in the
+  frontend.
+- The model, once there is one, may explain and recommend. It never writes or
+  changes the config.
+- Keys live in `backend/.env`, which git ignores. Refer to a key by its
+  variable name; never print its value.
+- Stay inside the issue's scope. If the issue says "ask me first" and the
+  prompt did not answer, stop and ask.
+
+## Size
+
+Each issue has a budget of changed lines. Finish the issue, then report the
+number from this command and, if it is over the budget, what pushed it over:
+
+```bash
+git add -N . && git diff --numstat HEAD -- . \
+  ':!backend/uv.lock' ':!frontend/package-lock.json' ':!backend/data' \
+  | awk '{n += $1 + $2} END {print n}'
+```
+
+## Run
+
+```bash
+cd backend && uv run uvicorn main:app --reload --port 8000   # API
+cd frontend && npm run dev                                    # page on :3000
+```
