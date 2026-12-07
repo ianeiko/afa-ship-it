@@ -83,7 +83,8 @@ Budget: 150 changed lines (the command in `AGENTS.md`).
 - `grep -rn OPENROUTER_API_KEY backend --include=*.py` shows only
   `backend/settings.py`.
 - `vercel env ls` lists `OPENROUTER_API_KEY` as `Secret` for Preview and
-  Production, set minutes ago.
+  Production. Its date column shows when the variable was first created;
+  `vercel env ls --format json` shows the overwrite in `updatedAt`.
 - On the deploy (`vercel curl` for a preview):
   - `/api/health` gives `ok: true` and a version;
   - `POST /api/config` with `{"picks":{"print":"b"}}` gives a config with
