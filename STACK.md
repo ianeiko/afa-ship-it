@@ -14,5 +14,6 @@
 | Host | Vercel, one project with two services | The page and the API deploy together from one repo | Two hosts, one per service | step 6 |
 | Guardrail | A small check in code before the model call | A refused request costs nothing and is easy to test | A guardrail framework (heavy for one rule) | step 7 |
 | Eval | One DeepEval file with a judge model through OpenRouter | Scores what tests cannot: whether an explanation sticks to Ruff's text | Hand-graded answers | step 7 |
-
-Later, if you need it: LangSmith for traces of each model call.
+| CI | GitHub Actions running the `/verify` static checks on every PR | The same checks as the hook and `/verify`, before a merge, with no key | Running evals in CI (need a key, cost money on every push) | step 8 |
+| Release | Vercel previews per PR; promote and roll back with the CLI | Production changes only to a deploy that was checked, and goes back in one command | Deploying to production on every push to `main` | step 8 |
+| Traces and eval loop | LangSmith: one project per environment, a dataset, experiments with a judge | See each model call (steps, tokens, cost, time) and score a prompt change on the same examples | Reading logs; judging a prompt change by eye | step 9 |

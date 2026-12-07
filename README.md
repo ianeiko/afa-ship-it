@@ -1,4 +1,4 @@
-# Ship it: one live app in seven small PRs
+# Ship it: one live app in nine small PRs
 
 Claude writes the code. You pick the stack, set the rules and review every
 diff.
@@ -23,7 +23,11 @@ You need [Claude Code](https://code.claude.com/docs/en/setup),
 [uv](https://docs.astral.sh/uv/getting-started/installation/) and, from
 step 2 on, [jq](https://jqlang.org/download/) (the lint hook reads its input
 with it). Step 4 needs an [OpenRouter](https://openrouter.ai/keys) key; step
-6 a free [Vercel](https://vercel.com) account.
+6 a free [Vercel](https://vercel.com) account and the Vercel CLI
+(`npm i -g vercel`, then `vercel login`: that login is the only Vercel step
+you do by hand; Claude does the rest, keys included); step 8 your own copy
+of this repo on GitHub; step 9 a free [LangSmith](https://smith.langchain.com)
+API key.
 
 ```bash
 cd backend && uv sync && cd ..
@@ -40,7 +44,7 @@ cd frontend && npm run dev                                    # terminal 2
 Open http://localhost:3000. On `main` the page has only its title: the steps
 build it.
 
-## The seven steps
+## The nine steps
 
 Each step is a brief (`ISSUE-n.md`), a branch (`step-n`) and a pull request
 that shows the diff the prompt below produced. Read the PR before you run
@@ -90,8 +94,8 @@ suggested pick per card; get a summary of your config at the end.
 > failures within scope. Then report the changed-line count from AGENTS.md.
 
 **6. [ISSUE-6.md](./ISSUE-6.md), [PR #5](https://github.com/ianeiko/afa-ship-it/pull/5): live.** One settings module for the key,
-`vercel.json`, a health route, one deploy. Needs `npm i -g vercel` and
-`vercel login`.
+`vercel.json`, a health route, one deploy. Claude sets the key on Vercel
+through the CLI, piped from `backend/.env`. Needs `vercel login`.
 
 > Read ISSUE-6.md and implement it end to end. My answers to its "ask me
 > first" questions: (write them here). Run its acceptance checks and fix
@@ -103,6 +107,27 @@ tests with a scripted model, one eval with a judge model.
 > Read ISSUE-7.md and implement it end to end. My answers to its "ask me
 > first" questions: (write them here). Run its acceptance checks and fix
 > failures within scope. Then report the changed-line count from AGENTS.md.
+
+**8. [ISSUE-8.md](./ISSUE-8.md), [PR #8](https://github.com/ianeiko/afa-ship-it/pull/8): pipeline.** CI runs the same checks as
+`/verify` on every PR; a preview per PR; promote a checked deploy to
+production and roll it back, all through the Vercel CLI.
+
+> Read ISSUE-8.md and implement it end to end. My answers to its "ask me
+> first" questions: (write them here). Run its acceptance checks and fix
+> failures within scope. Then report the changed-line count from AGENTS.md.
+
+**9. [ISSUE-9.md](./ISSUE-9.md), [PR #9](https://github.com/ianeiko/afa-ship-it/pull/9): traces and an eval loop.** Every model call
+traced in LangSmith; a dataset from a failing trace; a judge scores the
+summary prompt before and after one fix; a launch checklist. Put your
+LangSmith key in `backend/.env` as `LANGSMITH_API_KEY=...` first.
+
+> Read ISSUE-9.md and implement it end to end. My answers to its "ask me
+> first" questions: (write them here). Run its acceptance checks and fix
+> failures within scope. Then report the changed-line count from AGENTS.md.
+
+**Optional: [ISSUE-10.md](./ISSUE-10.md): sign-in.** Clerk through the
+Vercel CLI; the model routes need a signed-in user. No branch, no PR: this
+brief was not run.
 
 To see what any step changed:
 
