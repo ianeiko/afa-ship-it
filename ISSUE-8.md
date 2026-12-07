@@ -59,7 +59,9 @@ Budget: 150 changed lines (the command in `AGENTS.md`).
   3. `vercel promote <url> --yes`, then `curl` the production URL's
      `/api/health`. Does it serve the preview now? Did promoting rebuild
      it (`vercel inspect`, `vercel ls`)?
-  4. `vercel rollback --yes`, then health again: which deploy is live?
+  4. `vercel rollback <the previous production deploy> --yes` (with no
+     deploy named it only reports status; `vercel ls --prod` lists them),
+     then health again: which deploy is live?
   5. `vercel promote <url> --yes` again, then health.
 
   Two things are not known until you run them: whether promoting a preview
