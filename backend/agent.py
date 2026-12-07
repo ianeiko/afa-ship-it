@@ -1,18 +1,17 @@
 """The explainer: a model with two tools that read `data/`."""
 
 import json
-import os
 from collections.abc import Callable
 from pathlib import Path
 
-from dotenv import load_dotenv
 from langchain.agents import create_agent
 from langchain.tools import tool
 from langchain_core.messages import AIMessage, ToolMessage
 from langchain_openai import ChatOpenAI
 from pydantic import BaseModel
 
-load_dotenv(Path(__file__).parent / ".env")
+import settings
+
 DATA = Path(__file__).parent / "data"
 RULES = {r["code"]: r for r in json.loads((DATA / "rules.json").read_text())["rules"]}
 PROJECTS = json.loads((DATA / "projects.json").read_text())
@@ -20,8 +19,8 @@ PROJECTS = json.loads((DATA / "projects.json").read_text())
 
 def chat_model(max_tokens: int = 600) -> ChatOpenAI:
     return ChatOpenAI(
-        model=os.environ.get("OPENROUTER_MODEL", "openai/gpt-6-luna"),
-        api_key=os.environ["OPENROUTER_API_KEY"],
+        model=settings.openrouter_model(),
+        api_key=settings.openrouter_api_key(),
         base_url="https://openrouter.ai/api/v1",
         temperature=0,
         max_tokens=max_tokens,

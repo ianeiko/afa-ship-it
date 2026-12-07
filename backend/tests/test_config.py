@@ -19,3 +19,8 @@ def test_config_returns_picked_rules():
 def test_config_rejects_unknown_option():
     response = client.post("/api/config", json={"picks": {"nope": "a"}})
     assert response.status_code == 404
+
+
+def test_health_gives_short_commit(monkeypatch):
+    monkeypatch.setenv("VERCEL_GIT_COMMIT_SHA", "abcdef0123")
+    assert client.get("/api/health").json() == {"ok": True, "version": "abcdef0"}

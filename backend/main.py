@@ -1,5 +1,4 @@
 import json
-import os
 from collections.abc import Callable
 from pathlib import Path
 from typing import Literal
@@ -7,6 +6,7 @@ from typing import Literal
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
+import settings
 from agent import build_explainer
 from assist import build_suggester, build_summarizer
 
@@ -83,6 +83,10 @@ def create_app(explainer=None, suggester=None, summarizer=None) -> FastAPI:
     cards = json.loads((DATA / "cards.json").read_text())["cards"]
     by_id = {card["id"]: card for card in cards}
 
+    @app.get("/api/health")
+    def get_health() -> dict:
+        return {"ok": True, "version": settings.version()}
+
     @app.get("/api/cards")
     def get_cards() -> dict:
         return {"cards": cards}
@@ -118,11 +122,10 @@ def create_app(explainer=None, suggester=None, summarizer=None) -> FastAPI:
     def model(name: str) -> Callable:
         """The given model for a route, else one built on first use."""
         if given[name] is None:
-            if not os.environ.get("OPENROUTER_API_KEY"):
-                raise HTTPException(
-                    503, f"/api/{name} needs OPENROUTER_API_KEY in backend/.env"
-                )
-            given[name] = builders[name]()
+            try:
+                given[name] = builders[name]()
+            except settings.MissingSetting as error:
+                raise HTTPException(503, f"/api/{name}: {error}") from error
         return given[name]
 
     return app
