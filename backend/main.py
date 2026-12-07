@@ -4,6 +4,7 @@ from pathlib import Path
 from typing import Literal
 
 from fastapi import FastAPI, HTTPException
+from langchain_core.tracers.langchain import wait_for_all_tracers
 from pydantic import BaseModel, Field
 
 import guardrail
@@ -131,7 +132,16 @@ def create_app(explainer=None, suggester=None, summarizer=None) -> FastAPI:
                 given[name] = builders[name]()
             except settings.MissingSetting as error:
                 raise HTTPException(503, f"/api/{name}: {error}") from error
-        return given[name]
+        run = given[name]
+
+        def call(*args):
+            try:
+                return run(*args)
+            finally:
+                # On Vercel the function freezes after the response; send traces now.
+                wait_for_all_tracers()
+
+        return call
 
     return app
 

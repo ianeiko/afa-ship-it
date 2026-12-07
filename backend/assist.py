@@ -6,7 +6,7 @@ from pathlib import Path
 
 from pydantic import BaseModel, Field
 
-from agent import chat_model
+from agent import PROJECTS, chat_model
 
 CARDS = json.loads((Path(__file__).parent / "data/cards.json").read_text())["cards"]
 
@@ -53,12 +53,19 @@ The learner picks; you only suggest."""
 def build_summarizer(model=None) -> Callable[[dict, str], str]:
     llm = model or chat_model(max_tokens=2000)
     by_id = {c["id"]: c for c in CARDS}
+    default = set(PROJECTS["default"])
+
+    def on_by_default(card: dict) -> str:
+        rules = [r for r in card["rules"] if r in default]
+        return ", ".join(rules) or "none"
 
     def summarize(picks: dict, config: str) -> str:
         lines = "\n".join(
             f"- {c['question']} Picked: "
             f"{next(o['label'] for o in c['options'] if o['id'] == picks[c['id']])}."
             f" Card note: {c['reason']}"
+            f" Of its rules ({', '.join(c['rules']) or 'none'}), Ruff turns on by"
+            f" default: {on_by_default(c)}."
             for c in by_id.values()
             if c["id"] in picks
         )
@@ -69,7 +76,8 @@ Their picks:
 
 The config (it lists only changes from Ruff's default, so a rule with no
 line in it may still be on: a pick with no line here is what Ruff does by
-default, never a mismatch):
+default, never a mismatch). Say what Ruff does by default only from the
+"Ruff turns on by default" facts above, never from memory:
 {config}
 Write four to six plain sentences, no Markdown headings or lists, on what the
 config enforces and why. End with a full sentence."""
