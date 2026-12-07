@@ -38,7 +38,11 @@ edit the files (they are generated: `npx shadcn@latest add ...`).
 - The model may explain, suggest and summarise. It never writes or changes
   the config.
 - Keys live in `backend/.env`, which git ignores. Refer to a key by its
-  variable name; never print its value.
+  variable name; never print its value, and never open `backend/.env`.
+- Vercel goes through the Vercel CLI. I run `vercel login`; you do the rest,
+  keys included: pipe a value from `backend/.env` into
+  `vercel env add NAME ... --sensitive --force`, never type it on a command
+  line.
 - Stay inside the issue's scope. If the issue says "ask me first" and the
   prompt did not answer, stop and ask.
 

@@ -14,7 +14,8 @@ commit is live.
 ## Scope
 
 In: one settings module, `vercel.json`, `GET /api/health`, linking the
-project, one deploy.
+project, the key on Vercel, one deploy. I run `vercel login`; you do the
+rest with the Vercel CLI.
 Out: new features, tests around the model (ISSUE-7).
 
 Budget: 150 changed lines (the command in `AGENTS.md`).
@@ -53,8 +54,20 @@ Budget: 150 changed lines (the command in `AGENTS.md`).
 
   Locally the page still reaches the API through `next.config.ts`; on Vercel
   the rewrite above does it.
-- The key on Vercel: if the project has no `OPENROUTER_API_KEY`, add it with
-  `vercel env add OPENROUTER_API_KEY --sensitive` and let me paste the value.
+- The key on Vercel, set by you through the CLI every time, even if the
+  project already has one (`--force` overwrites it, so a stale key never
+  survives). Pipe the value from `backend/.env` straight into the command:
+
+  ```bash
+  grep '^OPENROUTER_API_KEY=' backend/.env | cut -d= -f2- \
+    | vercel env add OPENROUTER_API_KEY preview,production --sensitive --force
+  ```
+
+  Never open, print or `cat` `backend/.env`, and never put the value on a
+  command line: it must appear in no output and no log. A key lives in three
+  places: `backend/.env` (local), Preview and Production. List the last two
+  with `vercel env ls`; a sensitive variable shows as `Secret`, and nobody
+  can read it back, not even you.
 - Link with `vercel link`. It writes `.vercel/` and a root `.env.local`
   (holding a Vercel token) and may append lines to `.gitignore`; the root
   `.gitignore` already ignores both, so drop any lines it appends.
@@ -69,6 +82,8 @@ Budget: 150 changed lines (the command in `AGENTS.md`).
 - `git ls-files | grep -E '\.env$|\.env\.local|\.vercel'` prints nothing.
 - `grep -rn OPENROUTER_API_KEY backend --include=*.py` shows only
   `backend/settings.py`.
+- `vercel env ls` lists `OPENROUTER_API_KEY` as `Secret` for Preview and
+  Production, set minutes ago.
 - On the deploy (`vercel curl` for a preview):
   - `/api/health` gives `ok: true` and a version;
   - `POST /api/config` with `{"picks":{"print":"b"}}` gives a config with
