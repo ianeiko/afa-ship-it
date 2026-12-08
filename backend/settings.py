@@ -32,3 +32,8 @@ def version() -> str:
     """The deployed commit, short; "dev" when not built by Vercel from git."""
     sha = os.environ.get("VERCEL_GIT_COMMIT_SHA", "")
     return sha[:7] if sha else "dev"
+
+
+def vercel_env() -> str:
+    """production, preview or development on Vercel; "local" anywhere else."""
+    return os.environ.get("VERCEL_ENV") or "local"
