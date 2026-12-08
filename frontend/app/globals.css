@@ -1,7 +1,6 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@source "../node_modules/streamdown/dist/*.js";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -130,5 +129,14 @@
   }
   html {
     @apply font-sans;
+  }
+}
+/* The digest is Markdown: give its list and links the theme's look. */
+@layer components {
+  .digest ul {
+    @apply list-disc space-y-2 pl-5;
+  }
+  .digest a {
+    @apply text-primary underline-offset-2 hover:underline;
   }
 }
