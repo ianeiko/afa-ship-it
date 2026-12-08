@@ -40,7 +40,7 @@ def make_tools(source, today: dt.date, fetched: dict[str, dict]) -> list:
     @tool
     def list_issues() -> str:
         """The dates of the most recent published TLDR AI issues, newest first."""
-        dates = source.dates()[:10]
+        dates = [d for d in source.dates() if d <= today.isoformat()][:10]
         if not dates:
             return "tldr.tech could not be reached."
         return "\n".join(f"{d} ({tldr.weekday(d)})" for d in dates)

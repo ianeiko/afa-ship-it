@@ -39,4 +39,4 @@ def test_saved_issues_list_newest_first():
     assert saved.dates()[0] == "2026-12-07"
     issue, _ = saved.issue("2026-12-03")
     assert issue["date"] == "2026-12-03"
-    assert saved.issue("2026-12-06")[0] is None
+    assert saved.issue("2026-12-06")[0] is None  # a Sunday
