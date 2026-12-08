@@ -26,3 +26,8 @@ def openrouter_model() -> str:
 def postgres_url() -> str | None:
     """The shared digest store; unset means digests live in memory only."""
     return os.environ.get("POSTGRES_URL") or None
+
+
+def vercel_env() -> str:
+    """production, preview or development on Vercel; "local" anywhere else."""
+    return os.environ.get("VERCEL_ENV") or "local"

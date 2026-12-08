@@ -115,3 +115,12 @@ def test_no_database_url_means_memory(monkeypatch):
 def test_the_dates_are_real_dates():
     for date in app_with(Counting()).get("/api/issues").json()["dates"]:
         dt.date.fromisoformat(date)
+
+
+def test_each_environment_has_its_own_table(monkeypatch):
+    monkeypatch.setenv("VERCEL_ENV", "production")
+    assert store.table_name() == "digests"
+    monkeypatch.setenv("VERCEL_ENV", "preview")
+    assert store.table_name() == "digests_preview"
+    monkeypatch.delenv("VERCEL_ENV")
+    assert store.table_name() == "digests_local"
