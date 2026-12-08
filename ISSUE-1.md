@@ -8,7 +8,7 @@ Every PR after this one comes with a short review guide and a screenshot.
 
 ## Starting state
 
-`digest-main`: the app works locally; tests pass with no key. No lint hook,
+`main`: the app works locally; tests pass with no key. No lint hook,
 no `/verify`, no Playwright, no Ruff config.
 
 ## Scope
