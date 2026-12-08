@@ -1,4 +1,4 @@
-# Ship it: from a prototype to a live app on Vercel
+# Your LangChain agent, live on Vercel
 
 Claude writes the code. You set the rules, review every diff and decide what
 ships.
