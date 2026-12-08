@@ -1,6 +1,6 @@
 # Static checks, no secrets: the same as /verify's first step.
 # Anything that calls the model stays out of CI: it needs a key and costs
-# money on every push, so they run on demand.
+# money on every push, so it runs on demand.
 name: CI
 
 on:
