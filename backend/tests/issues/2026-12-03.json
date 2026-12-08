@@ -1,0 +1,119 @@
+{
+ "date": "2026-12-03",
+ "url": "https://tldr.tech/ai/2026-12-03",
+ "subject": "Gemini 4 Live 🎙️, Jeff Dean’s $1.2B raise 💰, MCP filesystems 🌐",
+ "items": [
+  {
+   "section": "Deep Dives & Analysis",
+   "title": "Gemini 4 Live and Gemini 4 Live Translate",
+   "label": "7 minute read",
+   "link": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+   "blurb": "Google released Gemini 4 Live, a real-time voice model, and Gemini 4 Live Translate for live speech translation. Gemini 4 Live starts responding in 0.39 seconds, more than three times faster than Gemini 3.8 Live.",
+   "kind": "story"
+  },
+  {
+   "section": "Deep Dives & Analysis",
+   "title": "Jeff Dean's new startup Discovery Loop raises whopping $1.2B seed",
+   "label": "5 minute read",
+   "link": "https://techcrunch.com/2026/12/02/jeff-deans-new-startup-discovery-loop-raises-whopping-1-2b-seed/",
+   "blurb": "Discovery Loop has raised a $1.2 billion seed round led by Radical Ventures and Khosla Ventures. The startup plans to use AI to conduct research experiments, with the results presumably eventually being turned into products. It has so far built a scalable version control system, a distributed file system, a cluster scheduling system, and a coding harness organized around collaboration. Building its own in-house tools gives the startup more control over the experiments it can run and allows it to automatically improve its systems based on the resulting observations.",
+   "kind": "story"
+  },
+  {
+   "section": "Engineering & Research",
+   "title": "Join 4,700 builders in TLDR Community",
+   "label": "<1 minute",
+   "link": "https://tldr.tech/community/intro",
+   "blurb": "What part of your job has AI made harder? How much do you spend on AI per month? Founders, engineers, and other builders give candid answers, and active moderation ensures the community stays high signal. Claim your username to get started.",
+   "kind": "promo"
+  },
+  {
+   "section": "Engineering & Research",
+   "title": "DistillKit",
+   "label": "1 minute read",
+   "link": "https://www.arcee.ai/tools/distillkit",
+   "blurb": "DistillKit provides easy-to-use tools to research, explore, and adopt open-source LLM distillation methods. It supports logit-based distillation and hidden states-based distillation. Support for Supervised Fine-tuning, DPO, and CPT is planned. DistillKit can be used with both online and offline distillation workflows.",
+   "kind": "story"
+  },
+  {
+   "section": "Engineering & Research",
+   "title": "Introducing RSI Bench: Measuring Whether AI Agents Can Improve Themselves",
+   "label": "8 minute read",
+   "link": "https://labs.scale.com/blog/rsi-bench",
+   "blurb": "RSI Bench was developed with the help of 60 AI researchers, who contributed 45 tasks that span 10 areas of AI research and development. The benchmark asks agents to choose experiments, interpret results, and produce improvements that hold up under independent evaluation. To achieve recursive self-improvement, AI agents need to be at least proficient at these tasks. Initial tests found that recursive self-improvement isn't here yet.",
+   "kind": "story"
+  },
+  {
+   "section": "Engineering & Research",
+   "title": "OpenAI's mcpfs",
+   "label": "GitHub Repo",
+   "link": "https://github.com/openai/mcpfs",
+   "blurb": "OpenAI's mcpfs turns MCP servers into a read-only filesystem that can be mounted locally or inside a Linux virtual machine. Each resource becomes a file, each skill a directory, and each tool a script that runs from the shell.",
+   "kind": "story"
+  },
+  {
+   "section": "Miscellaneous",
+   "title": "The demand for frontier intelligence",
+   "label": "2 minute read",
+   "link": "https://openai.com/index/the-demand-for-frontier-intelligence/",
+   "blurb": "Weekly requests to OpenAI's top reasoning models grew 3.5-fold per active business user between April and late November. Overall requests per user grew 1.4-fold over the same period.",
+   "kind": "story"
+  },
+  {
+   "section": "Miscellaneous",
+   "title": "Quadrillion's Qualia Runs Research Experiments in Parallel",
+   "label": "3 minute read",
+   "link": "https://quadrillion.ai/qualia",
+   "blurb": "Qualia, an autonomous AI researcher, streamlines the ML research process by running experiments, interpreting results, and suggesting new directions. It allows for training transformers and testing improvements on WikiText-103 using scalable workflows and data preprocessing. With collaborative cloud capabilities, Qualia offers traceable findings in a shared knowledge graph and delivers publication-ready writeups.",
+   "kind": "story"
+  },
+  {
+   "section": "Quick Links",
+   "title": "A frontier open weight model built for coding.",
+   "label": "Sponsor",
+   "link": "https://aws.amazon.com/products/ergo/?trk=4a221506-156a-4d40-ab57-67dcdca1e699&sc_channel=display+ads",
+   "blurb": "Amazon Ergo is a fast, cost-effective frontier open weight model for coding. Customize and deploy its weights, or run it on Amazon Bedrock with enterprise security and data protection. Go Build!",
+   "kind": "sponsor"
+  },
+  {
+   "section": "Quick Links",
+   "title": "AWS Quick",
+   "label": "Sponsor",
+   "link": "https://aws.amazon.com/quick/?trk=f282ec0e-eb1a-47e6-90f9-e90380cb06bf&sc_channel=display+ads",
+   "blurb": "The AI assistant built only for work. It connects to the tools you already use, builds deliverables in the conversation and takes action for your team. Try AWS Quick.",
+   "kind": "sponsor"
+  },
+  {
+   "section": "Quick Links",
+   "title": "The Case for Training and Owning Your Own AI Models",
+   "label": "49 minute video",
+   "link": "https://x.com/ycombinator/status/2128185788890591552",
+   "blurb": "Open-weight models can run up to 1,000 times cheaper than frontier models.",
+   "kind": "story"
+  },
+  {
+   "section": "Quick Links",
+   "title": "Delete the Paper, Beat the Authors: FrontierCS 2",
+   "label": "9 minute read",
+   "link": "https://bair.berkeley.edu/blog/2026/12/02/fcs2/",
+   "blurb": "FrontierCS 2 is a benchmark of 48 tasks built by deleting the core code from a published paper's repository.",
+   "kind": "story"
+  },
+  {
+   "section": "Quick Links",
+   "title": "Devin Gets a GPU",
+   "label": "8 minute read",
+   "link": "https://devin.ai/blog/devin-gets-a-gpu",
+   "blurb": "Cognition launched GPU support for Devin's cloud machines, giving each GPU session its own Nvidia T4.",
+   "kind": "story"
+  },
+  {
+   "section": "Quick Links",
+   "title": "DeepSeek Speeds Up Huawei's Ascend 950DT By 2.75x To ~6,800 Tokens/Sec While Generating ~40% of NVIDIA Blackwell's Hourly Revenue With Only 17% Of Its FLOPS",
+   "label": "7 minute read",
+   "link": "https://wccftech.com/deepseek-speeds-up-huaweis-ascend-950dt-by-2-75x-to-6800-tokens-sec-while-generating-40-of-nvidia-blackwells-hourly-revenue-with-only-17-of-its-flops/",
+   "blurb": "The Ascend 950DT is now pulling in nearly 40 percent of Blackwell's hourly inference revenue.",
+   "kind": "story"
+  }
+ ]
+}

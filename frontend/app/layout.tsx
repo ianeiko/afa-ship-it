@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Lint Picker",
-  description: "Pick your Ruff rules, get a ruff.toml",
+  title: "TLDR AI digest",
+  description: "The TLDR AI newsletter in a one-minute read",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

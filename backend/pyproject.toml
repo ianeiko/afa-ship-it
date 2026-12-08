@@ -1,9 +1,22 @@
 [project]
-name = "lint-picker"
+name = "tldr-digest"
 version = "0.1.0"
-description = "Lint Picker API: turns this-or-that picks into a ruff.toml"
+description = "TLDR AI digest API: one request in, one short digest out"
 requires-python = ">=3.13,<3.14"
 dependencies = [
     "fastapi>=0.165.0",
+    "langchain[openai]>=1.5.2",
+    "python-dotenv>=1.2.4",
     "uvicorn>=0.55.0",
 ]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "pytest>=9.2.0",
+    "ruff==0.17.6",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
