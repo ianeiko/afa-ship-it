@@ -1,14 +1,12 @@
-"""The digest route, with saved issues, a scripted model and a fixed day."""
+"""The digest agent, with saved issues, a scripted model and a fixed day."""
 
 import datetime as dt
 from pathlib import Path
 
-from fastapi.testclient import TestClient
 from langchain_core.messages import AIMessage
 
 import tldr
-from digest import build_digester
-from main import create_app
+from digest import Digest, build_digester
 from tests.scripted_model import ScriptedModel
 
 SAVED = tldr.Saved(Path(__file__).parent / "issues")
@@ -23,10 +21,9 @@ def tools(*calls: dict) -> AIMessage:
     return AIMessage("", tool_calls=list(calls))
 
 
-def client_for(*replies: AIMessage) -> tuple[TestClient, ScriptedModel]:
+def digester_for(*replies: AIMessage) -> tuple[Digest, ScriptedModel]:
     model = ScriptedModel(replies=list(replies))
-    digester = build_digester(model, source=SAVED, today=TUESDAY)
-    return TestClient(create_app(digester)), model
+    return build_digester(model, source=SAVED, today=TUESDAY), model
 
 
 def tool_results(model: ScriptedModel) -> list[str]:
@@ -34,7 +31,7 @@ def tool_results(model: ScriptedModel) -> list[str]:
 
 
 def test_since_monday_fetches_monday_and_today():
-    client, model = client_for(
+    digest, model = digester_for(
         tools(call("today", {}, "t")),
         tools(
             call("fetch_issue", {"date": "2026-12-07"}, "a"),
@@ -42,8 +39,8 @@ def test_since_monday_fetches_monday_and_today():
         ),
         AIMessage("**A digest**"),
     )
-    body = client.post("/api/digest", json={"request": "Since Monday"}).json()
-    assert body == {
+    body = digest("Since Monday")
+    assert {k: body[k] for k in ("digest", "issues")} == {
         "digest": "**A digest**",
         "issues": [{"date": "2026-12-07", "url": "https://tldr.tech/ai/2026-12-07"}],
     }
@@ -55,16 +52,16 @@ def test_since_monday_fetches_monday_and_today():
 
 
 def test_latest_lists_the_issues():
-    client, model = client_for(tools(call("list_issues", {}, "l")), AIMessage("ok"))
-    client.post("/api/digest", json={"request": "Latest"})
+    digest, model = digester_for(tools(call("list_issues", {}, "l")), AIMessage("ok"))
+    digest("Latest")
     assert tool_results(model)[0].splitlines()[0] == "2026-12-07 (Monday)"
 
 
 def test_a_digest_covers_at_most_five_days():
     days = [f"2026-12-0{d}" for d in range(1, 7)]
     one_by_one = [tools(call("fetch_issue", {"date": d}, d)) for d in days]
-    client, model = client_for(*one_by_one, AIMessage("ok"))
-    body = client.post("/api/digest", json={"request": "Last week"}).json()
+    digest, model = digester_for(*one_by_one, AIMessage("ok"))
+    body = digest("Last week")
     *_, sixth = tool_results(model)
     assert sixth.startswith("Limit reached")
     assert [i["date"] for i in body["issues"]] == [
@@ -76,20 +73,8 @@ def test_a_digest_covers_at_most_five_days():
 
 
 def test_the_future_has_no_issue():
-    client, model = client_for(
+    digest, model = digester_for(
         tools(call("fetch_issue", {"date": "2026-12-09"}, "f")), AIMessage("ok")
     )
-    client.post("/api/digest", json={"request": "Tomorrow"})
+    digest("Tomorrow")
     assert tool_results(model) == ["No issue for 2026-12-09: that is in the future."]
-
-
-def test_no_key_is_a_503_that_names_the_variable(monkeypatch):
-    monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
-    response = TestClient(create_app()).post("/api/digest", json={"request": "Latest"})
-    assert response.status_code == 503
-    assert "OPENROUTER_API_KEY" in response.json()["detail"]
-
-
-def test_an_empty_request_is_refused():
-    client, _ = client_for()
-    assert client.post("/api/digest", json={"request": ""}).status_code == 422

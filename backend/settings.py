@@ -21,3 +21,8 @@ def openrouter_api_key() -> str:
 
 def openrouter_model() -> str:
     return os.environ.get("OPENROUTER_MODEL") or "openai/gpt-6-luna"
+
+
+def postgres_url() -> str | None:
+    """The shared digest store; unset means digests live in memory only."""
+    return os.environ.get("POSTGRES_URL") or None
