@@ -57,18 +57,18 @@ for the model; later visits read the stored digest.
 The start branch is a working prototype with its tests. Every step after it
 is a workflow PR: none of them builds the app's logic.
 
-| Step | What the brief asks for |
-|---|---|
-| 1 Kit | a lint hook, `/verify`, Playwright MCP, a skill that opens a PR with a review guide |
-| 2 Feature | a dark mode toggle (the preset already has dark colours), checked in a browser, screenshots in the PR |
-| 3 Live | `vercel.json`, the key, the database, a deploy, all through the Vercel CLI |
-| 4 Pipeline | CI, a preview per PR, a browser smoke check, promote and roll back |
-| 5 Traces | LangSmith per environment, feedback on a run |
-| 6 Improve | a skill that turns a bad trace into a scored prompt fix |
+| Step | Brief | What it asks for |
+|---|---|---|
+| 1 Kit | [ISSUE-1.md](./ISSUE-1.md) | a lint hook, `/verify`, Playwright MCP, a skill that opens a PR with a review guide |
+| 2 Feature | [ISSUE-2.md](./ISSUE-2.md) | a dark mode toggle (the preset already has dark colours), checked in a browser, screenshots in the PR |
+| 3 Live | [ISSUE-3.md](./ISSUE-3.md) | `vercel.json`, the key, the database, a preview deploy, all through the Vercel CLI |
+| 4 Pipeline | [ISSUE-4.md](./ISSUE-4.md) | CI, a preview per PR, promote and roll back |
+| 5 Traces | [ISSUE-5.md](./ISSUE-5.md) | LangSmith, one project per environment |
+| 6 Improve | [ISSUE-6.md](./ISSUE-6.md) | a skill that turns a bad trace into a scored prompt fix |
+| Optional | [ISSUE-10.md](./ISSUE-10.md) | sign-in with Clerk (not run) |
 
-The briefs for these steps are being rewritten for this app. The
-`ISSUE-*.md` files here still describe the earlier app (Lint Picker) and are
-not runnable as they are.
+The steps have not been run for this app yet, so there are no step branches
+or PRs to compare with.
 
 To run a step yourself, branch from the step before it, start `claude`, paste
 this prompt and add your answers to the brief's "ask me first" questions:

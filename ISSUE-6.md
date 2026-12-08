@@ -1,94 +1,48 @@
-# ISSUE-6: Live
+# ISSUE-6: From a trace to a prompt fix
 
 ## Goal
 
-The app runs on Vercel from this repo: the page and the API as one project,
-the key set on Vercel and nowhere in git, and a health route that says which
-commit is live.
+Start from one bad digest's trace and end with a prompt change that is
+scored before and after on the same inputs, in a PR you approve.
+
+The bad digest: the Dec 3 issue's digest prints bare URLs instead of
+Markdown links. On the page they are long and can't be clicked, and every
+code check still passes.
 
 ## Starting state
 
-`step-5`: the app works locally with the model. The key is read in
-`backend/agent.py` from `backend/.env`. No Vercel config.
+`step-5`: every digest is traced. `backend/prompts/digest.md` says each
+bullet "ends with the story's link" and doesn't say how to write it.
 
 ## Scope
 
-In: one settings module, `vercel.json`, `GET /api/health`, linking the
-project, the key on Vercel, one deploy. I run `vercel login`; you do the
-rest with the Vercel CLI.
-Out: new features, tests around the model (ISSUE-7).
+In: a project skill `/improve-from-trace <run URL>`, a code check for
+Markdown links, a dataset of frozen tool outputs, one prompt change.
+Out: changing the tools or the model, a judge model.
 
-Budget: 150 changed lines (the command in `AGENTS.md`).
+Budget: 250 changed lines (the command in `AGENTS.md`).
 
 ## Ask me first
 
-1. Deploy a preview (`vercel deploy`) or production (`vercel deploy --prod`)?
-2. Link to a new Vercel project, or to one I name?
+1. After the fix, delete the stored digests written by the old prompt, or keep them?
 
 ## Build
 
-- `backend/settings.py`: the one place that reads the environment. It loads
-  `backend/.env` if there is one (locally; on Vercel there is none) and gives
-  `OPENROUTER_API_KEY`, `OPENROUTER_MODEL` (default `openai/gpt-6-luna`) and
-  the version: the first 7 characters of `VERCEL_GIT_COMMIT_SHA` if set and
-  not empty, else `dev`. A missing key raises an error that names the
-  variable and never its value. `agent.py` and `assist.py` read their
-  settings from here and nowhere else.
-- `GET /api/health` → `{"ok": true, "version": "..."}`. It must not need the
-  key.
-- `vercel.json` at the repo root, one project with two services:
-
-  ```json
-  {
-    "$schema": "https://openapi.vercel.sh/vercel.json",
-    "services": {
-      "frontend": { "root": "frontend/" },
-      "backend": { "root": "backend/", "entrypoint": "main:app" }
-    },
-    "rewrites": [
-      { "source": "/api/(.*)", "destination": { "service": "backend" } },
-      { "source": "/(.*)", "destination": { "service": "frontend" } }
-    ]
-  }
-  ```
-
-  Locally the page still reaches the API through `next.config.ts`; on Vercel
-  the rewrite above does it.
-- The key on Vercel, set by you through the CLI every time, even if the
-  project already has one (`--force` overwrites it, so a stale key never
-  survives). Pipe the value from `backend/.env` straight into the command:
-
-  ```bash
-  grep '^OPENROUTER_API_KEY=' backend/.env | cut -d= -f2- \
-    | vercel env add OPENROUTER_API_KEY preview,production --sensitive --force
-  ```
-
-  Never open, print or `cat` `backend/.env`, and never put the value on a
-  command line: it must appear in no output and no log. A key lives in three
-  places: `backend/.env` (local), Preview and Production. List the last two
-  with `vercel env ls`; a sensitive variable shows as `Secret`, and nobody
-  can read it back, not even you.
-- Link with `vercel link`. It writes `.vercel/` and a root `.env.local`
-  (holding a Vercel token) and may append lines to `.gitignore`; the root
-  `.gitignore` already ignores both, so drop any lines it appends.
-- Deploy with `< /dev/null` on the end of the `vercel deploy` command;
-  without a terminal it hangs after the upload otherwise. A preview is
-  behind Vercel's login: reach it with
-  `vercel curl <path> --deployment <url>`.
+- `.claude/skills/improve-from-trace/SKILL.md`. Given a run URL it:
+  1. reads the run with the LangSmith SDK and saves every tool output from
+     it into a dataset, so the example replays the same issue on any day;
+  2. scores the current prompt on the dataset with the code checks;
+  3. proposes a diff to `backend/prompts/digest.md`;
+  4. scores again on the same examples;
+  5. opens a draft PR with both scores and a before and after screenshot.
+- A code check: every bullet's link is a Markdown link `[text](url)`. A bare
+  URL fails it.
+- Model calls cost money: say how many runs before starting.
 
 ## Acceptance checks
 
-- The static checks in `.claude/skills/verify/SKILL.md` pass.
-- `git ls-files | grep -E '\.env$|\.env\.local|\.vercel'` prints nothing.
-- `grep -rn OPENROUTER_API_KEY backend --include=*.py` shows only
-  `backend/settings.py`.
-- `vercel env ls` lists `OPENROUTER_API_KEY` as `Secret` for Preview and
-  Production. Its date column shows when the variable was first created;
-  `vercel env ls --format json` shows the overwrite in `updatedAt`.
-- On the deploy (`vercel curl` for a preview):
-  - `/api/health` gives `ok: true` and a version;
-  - `POST /api/config` with `{"picks":{"print":"b"}}` gives a config with
-    `T20`;
-  - `POST /api/explain` with `{"cardId":"print"}` gives an explanation with
-    `T201` in `rules`.
-- Report the deploy URL and the changed-line count from `AGENTS.md`.
+- `/verify` passes.
+- The new check fails on the stored Dec 3 digest and passes on Dec 7's.
+- The PR shows both scores on the same examples. If the second is not
+  higher, the PR says so.
+- Report the changed-line count from `AGENTS.md`.
