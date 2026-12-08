@@ -60,7 +60,7 @@ is a workflow PR: none of them builds the app's logic.
 | Step | What the brief asks for |
 |---|---|
 | 1 Kit | a lint hook, `/verify`, Playwright MCP, a skill that opens a PR with a review guide |
-| 2 Feature | one small page change, checked in a browser, screenshots in the PR |
+| 2 Feature | a dark mode toggle (the preset already has dark colours), checked in a browser, screenshots in the PR |
 | 3 Live | `vercel.json`, the key, the database, a deploy, all through the Vercel CLI |
 | 4 Pipeline | CI, a preview per PR, a browser smoke check, promote and roll back |
 | 5 Traces | LangSmith per environment, feedback on a run |
