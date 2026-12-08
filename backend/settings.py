@@ -26,3 +26,9 @@ def openrouter_model() -> str:
 def postgres_url() -> str | None:
     """The shared digest store; unset means digests live in memory only."""
     return os.environ.get("POSTGRES_URL") or None
+
+
+def version() -> str:
+    """The deployed commit, short; "dev" when not built by Vercel from git."""
+    sha = os.environ.get("VERCEL_GIT_COMMIT_SHA", "")
+    return sha[:7] if sha else "dev"
