@@ -1,11 +1,13 @@
 """The digest agent: a model with three tools that read TLDR AI."""
 
 import datetime as dt
+import logging
 import threading
 from collections.abc import Callable
 from pathlib import Path
 
 from langchain.agents import create_agent
+from langchain.agents.middleware import wrap_tool_call
 from langchain.tools import tool
 from langchain_openai import ChatOpenAI
 
@@ -14,6 +16,7 @@ import tldr
 
 PROMPT = Path(__file__).parent / "prompts" / "digest.md"
 MAX_ISSUES = 5  # a digest covers at most five days
+log = logging.getLogger("digest")
 
 
 def chat_model() -> ChatOpenAI:
@@ -73,6 +76,17 @@ def make_tools(source, today: dt.date, fetched: dict[str, dict]) -> list:
     return [today_tool, list_issues, fetch_issue]
 
 
+@wrap_tool_call
+def log_tool_call(request, handler):
+    """One log line per tool call: the trace `/verify` reads."""
+    result = handler(request)
+    call = request.tool_call
+    args = ", ".join(f"{k}={v!r}" for k, v in call["args"].items())
+    first = str(result.content).splitlines()[0] if result.content else ""
+    log.info("tool %s(%s) -> %s", call["name"], args, first[:80])
+    return result
+
+
 Digest = Callable[[str], dict]
 
 
@@ -84,10 +98,12 @@ def build_digester(model=None, source=None, today=None) -> Digest:
     def digest(request: str) -> dict:
         fetched: dict[str, dict] = {}
         day = today or dt.date.today()
+        log.info("digest %r", request)
         agent = create_agent(
             llm,
             make_tools(source, day, fetched),
             system_prompt=PROMPT.read_text(),
+            middleware=[log_tool_call],
         )
         result = agent.invoke({"messages": [{"role": "user", "content": request}]})
         issues = [

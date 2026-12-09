@@ -22,6 +22,9 @@ stack and why.
     network.
 - `frontend/`: Next.js 16, React 19, Tailwind 4. Read `frontend/AGENTS.md`
   before writing Next.js code: this version differs from older ones.
+- `.claude/`: the lint hook (`hooks/lint.sh`) and the skills `/verify`
+  (static checks, the page in Playwright MCP, the trace; offline unless the
+  real model is asked for by name) and `/pr`. `.mcp.json`: Playwright MCP.
 - `ISSUE-n.md`: one brief per step.
 
 ## Look and UI kit

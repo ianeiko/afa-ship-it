@@ -1,4 +1,5 @@
 import datetime as dt
+import logging
 
 from fastapi import FastAPI, HTTPException
 
@@ -8,6 +9,7 @@ import tldr
 from digest import Digest, build_digester
 
 LATEST = 5  # how many recent issues the page offers
+logging.basicConfig(level=logging.INFO, format="%(levelname)s:     %(message)s")
 
 
 def create_app(
