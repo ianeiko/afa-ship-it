@@ -137,6 +137,6 @@
     @apply list-disc space-y-2 pl-5;
   }
   .digest a {
-    @apply text-primary underline-offset-2 hover:underline;
+    @apply text-primary underline-offset-2 hover:underline dark:text-sidebar-primary;
   }
 }
