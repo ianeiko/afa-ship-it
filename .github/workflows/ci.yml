@@ -1,0 +1,41 @@
+# The static checks of /verify (step 1 of .claude/skills/verify/SKILL.md),
+# run on every pull request and push. Nothing here calls the model: a model
+# call needs a key, costs money on every push, and gives a different answer
+# each run, so it can't be a pass/fail check. The tests use saved issues and
+# a scripted model instead, so this workflow needs no secrets.
+name: CI
+
+on:
+  pull_request:
+  push:
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --locked
+      - run: uv run ruff check . && uv run ruff format --check .
+      - run: uv run pytest -q
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npx eslint . && NEXT_DIST_DIR=.next-verify npx next typegen && npx tsc --noEmit
