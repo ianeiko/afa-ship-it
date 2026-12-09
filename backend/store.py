@@ -1,14 +1,12 @@
 """Where finished digests are kept, one per issue date, shared by every visitor.
 
-`Postgres` when POSTGRES_URL is set (on Vercel, the Supabase store fills it
-in); otherwise `Memory`, which forgets on restart: enough for tests and for a
+`Postgres` when POSTGRES_URL is set (on Vercel, the Neon store fills it in); otherwise `Memory`, which forgets on restart: enough for tests and for a
 laptop with no database. Each environment has its own table (`digests` in
 production, `digests_preview`, `digests_local`), so a preview never writes
 a digest that production serves.
 """
 
 import json
-import urllib.parse
 from typing import Protocol
 
 import psycopg
@@ -34,13 +32,6 @@ class Memory:
         self._entries.setdefault(date, entry)
 
 
-def driver_url(url: str) -> str:
-    """Drop query parameters libpq rejects (Supabase adds `supa=...`)."""
-    parts = urllib.parse.urlsplit(url)
-    keep = [(k, v) for k, v in urllib.parse.parse_qsl(parts.query) if k == "sslmode"]
-    return urllib.parse.urlunsplit(parts._replace(query=urllib.parse.urlencode(keep)))
-
-
 def table_name() -> str:
     """One table per environment, so a preview never writes what production serves."""
     env = settings.vercel_env()
@@ -62,12 +53,12 @@ class Postgres:
     """One connection per call: a serverless function holds no pool."""
 
     def __init__(self, url: str, table: str) -> None:
-        self._url = driver_url(url)
+        self._url = url
         self._table = table  # from table_name(): a fixed name, never user input
         self._ready = False
 
     def _connect(self):
-        conn = psycopg.connect(self._url, prepare_threshold=None, connect_timeout=10)
+        conn = psycopg.connect(self._url, connect_timeout=10)
         if not self._ready:
             with conn.transaction():
                 conn.execute(SCHEMA.format(table=self._table))

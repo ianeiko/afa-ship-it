@@ -102,11 +102,6 @@ def test_memory_store_round_trip():
     assert shelf.get("2026-12-07") == {"digest": "d", "issues": []}
 
 
-def test_postgres_url_keeps_only_what_the_driver_understands():
-    url = "postgres://u:p@host:6543/postgres?sslmode=require&supa=base-pooler.x"
-    assert store.driver_url(url) == "postgres://u:p@host:6543/postgres?sslmode=require"
-
-
 def test_no_database_url_means_memory(monkeypatch):
     monkeypatch.delenv("POSTGRES_URL", raising=False)
     assert isinstance(store.from_settings(), store.Memory)

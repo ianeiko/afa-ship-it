@@ -24,7 +24,6 @@ Budget: 120 changed lines (the command in `AGENTS.md`).
 ## Ask me first
 
 1. Link to a new Vercel project, or to one I name?
-2. Which Postgres from the Vercel Marketplace (Supabase or Neon)?
 
 ## Build
 
@@ -57,9 +56,12 @@ Budget: 120 changed lines (the command in `AGENTS.md`).
   ```
 
   Never open, print or `cat` `backend/.env`.
-- The database: `vercel integration add <supabase|neon>` connected to the
-  project, which sets `POSTGRES_URL`. If the project already has a store,
-  use it. The app creates its table on first use, one per environment.
+- The database: `vercel integration add neon`, which creates a free Neon
+  Postgres, connects it to the project and sets `POSTGRES_URL`. If the
+  project already has a store, use it. The first time a Vercel account adds
+  Neon, the command stops and prints a link for accepting Neon's terms: give
+  me that link, wait until I say I've accepted, then run it again. The app
+  creates its table on first use, one per environment.
 - Deploy a preview with `vercel deploy --yes < /dev/null` (without a
   terminal it hangs after the upload otherwise). Previews sit behind
   Vercel's login: call them with `vercel curl <path> --deployment <url>`.

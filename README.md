@@ -42,6 +42,11 @@ cd backend && uv run pytest -q                                # tests, no key ne
 Open http://localhost:3000. The first visit to an issue waits a few seconds
 for the model.
 
+Locally, leave `POSTGRES_URL` out of `backend/.env`: digests are then kept
+in the API process's memory. A restart forgets them, and `--reload` restarts
+on every code change, so the next visit calls the model again. The database
+arrives in step 3, on Vercel.
+
 ## Steps
 
 `main` is the working prototype. Each step is one brief and one PR, and none
