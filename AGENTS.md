@@ -18,13 +18,16 @@ stack and why.
   - `store.py`: stored digests, in Postgres when `POSTGRES_URL` is set and
     in memory otherwise.
   - `settings.py`: the only code that reads the environment.
+  - `checks.py`: code checks on a digest. `evals.py`: freezes a traced run
+    into the LangSmith dataset `afa-ship-it-digest-frozen` and scores the
+    prompt on it (real model, costs money).
   - `tests/`: saved issues, a scripted model and a fixed day. No key, no
     network.
 - `frontend/`: Next.js 16, React 19, Tailwind 4. Read `frontend/AGENTS.md`
   before writing Next.js code: this version differs from older ones.
 - `.claude/`: the lint hook (`hooks/lint.sh`) and the skills `/verify`
   (static checks, the page in Playwright MCP, the trace; offline unless the
-  real model is asked for by name) and `/pr`. `.mcp.json`: Playwright MCP.
+  real model is asked for by name), `/improve-from-trace <run URL>` and `/pr`. `.mcp.json`: Playwright MCP.
 - `ISSUE-n.md`: one brief per step.
 
 ## Look and UI kit

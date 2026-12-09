@@ -91,8 +91,10 @@ def log_tool_call(request, handler):
 Digest = Callable[[str], dict]
 
 
-def build_digester(model=None, source=None, today=None) -> Digest:
-    """`today` is a fixed date or None for the real one, read per request."""
+def build_digester(model=None, source=None, today=None, middleware=()) -> Digest:
+    """`today` is a fixed date or None for the real one, read per request.
+
+    `middleware` wraps each tool call inside the log; `evals.py` replays one."""
     llm = model or chat_model()
     source = source or tldr.Live()
 
@@ -104,7 +106,7 @@ def build_digester(model=None, source=None, today=None) -> Digest:
             llm,
             make_tools(source, day, fetched),
             system_prompt=PROMPT.read_text(),
-            middleware=[log_tool_call],
+            middleware=[log_tool_call, *middleware],
         )
         try:
             result = agent.invoke({"messages": [{"role": "user", "content": request}]})
