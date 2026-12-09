@@ -27,7 +27,8 @@ Later steps need more:
 
 - step 1: [jq](https://jqlang.org/download/), which the lint hook uses
 - step 3: a free [Vercel](https://vercel.com) account and the CLI
-  (`npm i -g vercel`). You run `vercel login`; Claude does the rest.
+  (`npm i -g vercel`). You run `vercel login`, and the first time your
+  account adds Neon you accept its terms in the browser. Claude does the rest.
 - step 4: your own copy of this repo on GitHub
 - step 5: a free [LangSmith](https://smith.langchain.com) API key
 

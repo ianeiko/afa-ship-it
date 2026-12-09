@@ -16,7 +16,8 @@ Vercel config.
 
 In: `vercel.json`, `GET /api/health`, linking the project, the key on
 Vercel, a Postgres store connected to the project, one preview deploy. I
-run `vercel login`; you do the rest with the Vercel CLI.
+run `vercel login` and accept Neon's terms if the CLI asks; you do the rest
+with the Vercel CLI.
 Out: CI, promote to production (ISSUE-4), new features.
 
 Budget: 120 changed lines (the command in `AGENTS.md`).

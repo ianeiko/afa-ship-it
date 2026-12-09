@@ -45,8 +45,9 @@ Build from the generated components in `frontend/components/ui/` (`Button`,
   an error.
 - Keys live in `backend/.env`, which git ignores. Refer to a key by its
   variable name; never print its value, and never open `backend/.env`.
-- Vercel goes through the Vercel CLI. I run `vercel login`; you do the rest,
-  keys included: pipe a value from `backend/.env` into
+- Vercel goes through the Vercel CLI. I run `vercel login` and accept a
+  Marketplace integration's terms in the browser when the CLI asks; you do
+  the rest, keys included: pipe a value from `backend/.env` into
   `vercel env add NAME ... --sensitive --force`, never type it on a command
   line.
 - Stay inside the issue's scope. If the issue says "ask me first" and the
