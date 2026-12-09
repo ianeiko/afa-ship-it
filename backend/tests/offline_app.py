@@ -4,6 +4,9 @@ Saved issues, a fixed day, the store in memory, and a stand-in model that
 calls the real tools and writes a digest from what `fetch_issue` returned.
 
     cd backend && uv run uvicorn tests.offline_app:app --port 8001
+
+OFFLINE_DIGESTS=<folder> preloads the store with each <date>.md in it, so the
+page shows a digest `evals.py` wrote (before and after screenshots).
 """
 
 import datetime as dt
@@ -73,8 +76,13 @@ def digest_of(issue: str) -> str:
     )
 
 
+shelf = store.Memory()
+for saved in sorted(Path(os.environ.get("OFFLINE_DIGESTS") or "-").glob("*.md")):
+    url = f"{tldr.BASE}/{saved.stem}"
+    shelf.put(
+        saved.stem,
+        {"digest": saved.read_text(), "issues": [{"date": saved.stem, "url": url}]},
+    )
 app = create_app(
-    build_digester(StandIn(), source=SAVED, today=DAY),
-    source=SAVED,
-    shelf=store.Memory(),
+    build_digester(StandIn(), source=SAVED, today=DAY), source=SAVED, shelf=shelf
 )
