@@ -31,3 +31,8 @@ def postgres_url() -> str | None:
 def vercel_env() -> str:
     """production, preview or development on Vercel; "local" anywhere else."""
     return os.environ.get("VERCEL_ENV") or "local"
+
+
+def version() -> str:
+    """The live commit's short SHA on Vercel; "dev" anywhere else."""
+    return (os.environ.get("VERCEL_GIT_COMMIT_SHA") or "")[:7] or "dev"
