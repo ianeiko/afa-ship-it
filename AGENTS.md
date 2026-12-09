@@ -53,6 +53,11 @@ Build from the generated components in `frontend/components/ui/` (`Button`,
   the rest, keys included: pipe a value from `backend/.env` into
   `vercel env add NAME ... --sensitive --force`, never type it on a command
   line.
+- Traces go to LangSmith when `LANGSMITH_TRACING=true` and
+  `LANGSMITH_API_KEY` are set, one project per environment
+  (`LANGSMITH_PROJECT`): `afa-ship-it-local`, `afa-ship-it-preview`,
+  `afa-ship-it-production`. A trace holds the request and the digest;
+  anyone in the LangSmith workspace can read it. Tests send none.
 - Stay inside the issue's scope. If the issue says "ask me first" and the
   prompt did not answer, stop and ask.
 

@@ -7,6 +7,7 @@ calls the real tools and writes a digest from what `fetch_issue` returned.
 """
 
 import datetime as dt
+import os
 import re
 from pathlib import Path
 
@@ -19,6 +20,7 @@ import tldr
 from digest import build_digester
 from main import create_app
 
+os.environ["LANGSMITH_TRACING"] = "false"  # the stand-in sends no traces
 SAVED = tldr.Saved(Path(__file__).parent / "issues")
 DAY = dt.date(2026, 12, 8)  # a Tuesday; its issue is not out yet
 STORY = re.compile(r"\] story \|.*\n\s+Title: (.*)\n\s+Link: (.*)\n\s+Blurb: (.*)")

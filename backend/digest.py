@@ -9,6 +9,7 @@ from pathlib import Path
 from langchain.agents import create_agent
 from langchain.agents.middleware import wrap_tool_call
 from langchain.tools import tool
+from langchain_core.tracers.langchain import wait_for_all_tracers
 from langchain_openai import ChatOpenAI
 
 import settings
@@ -105,7 +106,10 @@ def build_digester(model=None, source=None, today=None) -> Digest:
             system_prompt=PROMPT.read_text(),
             middleware=[log_tool_call],
         )
-        result = agent.invoke({"messages": [{"role": "user", "content": request}]})
+        try:
+            result = agent.invoke({"messages": [{"role": "user", "content": request}]})
+        finally:
+            wait_for_all_tracers()  # a serverless function may stop once it returns
         issues = [
             {"date": d, "url": fetched[d]["url"]} for d in sorted(fetched, reverse=True)
         ]
