@@ -1,6 +1,7 @@
 """Where finished digests are kept, one per issue date, shared by every visitor.
 
-`Postgres` when POSTGRES_URL is set (on Vercel, the Neon store fills it in); otherwise `Memory`, which forgets on restart: enough for tests and for a
+`Postgres` when POSTGRES_URL is set (on Vercel, the Neon store fills it in);
+otherwise `Memory`, which forgets on restart: enough for tests and for a
 laptop with no database. Each environment has its own table (`digests` in
 production, `digests_preview`, `digests_local`), so a preview never writes
 a digest that production serves.
