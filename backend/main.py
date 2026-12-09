@@ -22,6 +22,10 @@ def create_app(
     shelf = shelf or store.from_settings()
     given: dict[str, Digest | None] = {"digest": digester}
 
+    @app.get("/api/health")
+    def get_health() -> dict:
+        return {"ok": True, "version": settings.version()}
+
     @app.get("/api/issues")
     def get_issues() -> dict:
         return {"dates": source.dates()[:LATEST]}
