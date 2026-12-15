@@ -79,17 +79,10 @@ cd backend && uv run pytest -q                                # tests, no key
 
 ## Check
 
-```bash
-cd backend && uv run ruff check . && uv run ruff format --check . && uv run pytest -q
-cd frontend && npm run lint && npm run typecheck
-scripts/servers.sh up        # offline API + page on free ports; prints PAGE_URL
-cd frontend && PAGE_URL=<page> npm run check   # page checks (Playwright)
-scripts/servers.sh trace     # requests and tool calls; `down` stops them
-```
-
 - `.claude/hooks/lint.sh` lints each file Claude writes (Ruff, ESLint).
-- `/run` and `/verify` launch the app through `run-tldr-digest`
-  (`.claude/skills/`), offline, and drive it with Playwright MCP
-  (`.mcp.json`). There is no project `/verify`: never write
-  `.claude/skills/verify/`.
+- `/pr` uses one [`/verify`](.claude/skills/verify/SKILL.md) report. You can
+  also run it on demand. It overrides Claude Code's bundled `/verify`. It runs
+  Ruff, pytest, `npm run lint` and `npm run typecheck`, then `npm run check`
+  for Playwright. It shares the offline `run-tldr-digest` recipe with `/run`
+  for launching and driving the page via Playwright MCP.
 - `/pr` opens a draft PR with a review guide and screenshots.

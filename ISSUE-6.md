@@ -41,7 +41,7 @@ Budget: 250 changed lines (the command in `AGENTS.md`).
 
 ## Acceptance checks
 
-- The page checks pass, and `/verify` finds nothing wrong in the app.
+- `/verify` reports passing page checks and no findings.
 - The new check fails on the stored Dec 3 digest and passes on Dec 7's.
 - The PR shows both scores on the same examples. If the second is not
   higher, the PR says so.
