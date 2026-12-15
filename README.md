@@ -63,8 +63,9 @@ of them builds the app's logic.
 | 6 Improve | [ISSUE-6.md](./ISSUE-6.md) | a skill that turns a bad trace into a scored prompt fix |
 | Optional | [ISSUE-10.md](./ISSUE-10.md) | sign-in with Clerk |
 
-The steps haven't been run for this app yet, so there are no step branches
-to compare with.
+Each step was run once with Claude Code from the step before: compare yours
+with branch `step-n` and its draft PR (step 1 is PR #10, step 6 is PR #15),
+whose body is the review guide.
 
 To run a step, branch from the one before, start `claude` and paste:
 
