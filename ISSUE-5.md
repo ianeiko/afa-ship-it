@@ -35,7 +35,8 @@ Budget: 60 changed lines (the command in `AGENTS.md`).
 
 ## Acceptance checks
 
-- `/verify` passes; tests still need no LangSmith key.
+- The page checks pass, and `/verify` finds nothing wrong in the app; tests
+  still need no LangSmith key.
 - One digest written locally and one on the preview each show up as a trace
   in its own project, with the `fetch_issue` call inside it.
 - Report the trace URLs and the changed-line count from `AGENTS.md`.
