@@ -119,3 +119,11 @@ def test_each_environment_has_its_own_table(monkeypatch):
     assert store.table_name() == "digests_preview"
     monkeypatch.delenv("VERCEL_ENV")
     assert store.table_name() == "digests_local"
+
+
+def test_health_needs_no_key_and_names_the_commit(monkeypatch):
+    monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
+    monkeypatch.delenv("VERCEL_GIT_COMMIT_SHA", raising=False)
+    assert app_with().get("/api/health").json() == {"ok": True, "version": "dev"}
+    monkeypatch.setenv("VERCEL_GIT_COMMIT_SHA", "0123456789abcdef")
+    assert app_with().get("/api/health").json() == {"ok": True, "version": "0123456"}
