@@ -25,7 +25,9 @@ cd frontend && npm install && cd ..
 
 Later steps need more:
 
-- step 1: [jq](https://jqlang.org/download/), which the lint hook uses
+- step 1: [jq](https://jqlang.org/download/), which the lint hook uses, and
+  Playwright's browser for the page checks
+  (`cd frontend && npx playwright install chromium`)
 - step 3: a free [Vercel](https://vercel.com) account and the CLI
   (`npm i -g vercel`). You run `vercel login`, and the first time your
   account adds Neon you accept its terms in the browser. Claude does the rest.
