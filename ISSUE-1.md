@@ -10,9 +10,11 @@ Every PR after this one comes with a short review guide and a screenshot.
 
 `main`: the app works locally; tests pass with no key. No lint hook, no
 launch recipe, no page checks, no Playwright, no Ruff config. Claude Code's
-own `/run` and `/verify` would have to guess how to start this app (two
-servers, a key, a database), and a guessing `/verify` writes its own
-`.claude/skills/verify/SKILL.md`, which then replaces the built-in one.
+own `/run` and `/verify` have to guess how to start this app (two servers,
+a key, a database): a guessing run may stub the model, take ports 3000 and
+8000, or stop every `next dev` on the machine. Per Claude Code's docs, it
+may also record what worked as `.claude/skills/verify/SKILL.md`, which then
+replaces the built-in `/verify`.
 
 ## Scope
 
