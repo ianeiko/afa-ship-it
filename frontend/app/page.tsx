@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Markdown from "react-markdown";
 import { Button } from "@/components/ui/button";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card";
 
 type Issue = { date: string; url: string };
@@ -54,9 +55,12 @@ export default function Home() {
 
   return (
     <main className="mx-auto w-full max-w-xl px-4 py-8">
-      <header className="mb-4 flex items-baseline justify-between gap-3 border-b pb-3">
+      <header className="mb-4 flex items-center justify-between gap-3 border-b pb-3">
         <h1 className="text-xl font-bold">TLDR AI digest</h1>
-        <p className="text-sm text-muted-foreground">The AI newsletter in a one-minute read</p>
+        <div className="flex items-center gap-2">
+          <p className="text-sm text-muted-foreground">The AI newsletter in a one-minute read</p>
+          <ThemeToggle />
+        </div>
       </header>
       <nav aria-label="Issues" className="mb-4 flex flex-wrap gap-2">
         {dates.map((d) => (
