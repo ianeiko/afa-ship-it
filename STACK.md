@@ -11,7 +11,7 @@
 | Model | One chat model through OpenRouter, named in an environment variable | One key, any model; change it without a code change | A provider's own SDK (ties the code to one vendor) | start |
 | Source | tldr.tech, fetched live; saved issues for tests | The newsletter's own pages, with ads labelled and links cleaned | Crawling every linked article | start |
 | Stored digests | Postgres (on Vercel: a Neon store, `POSTGRES_URL`), one table per environment; in memory without it | The model runs once per issue; every visitor after reads the stored copy | Calling the model on every page load | start |
-| Checks | Ruff, ESLint, `tsc`, pytest, Playwright page checks, Claude Code's `/verify` with a launch recipe, Playwright MCP | The rules Claude must pass before you read a diff | A pre-commit framework (one more tool to learn) | step 1 |
+| Checks | Ruff, ESLint, `tsc`, pytest, Playwright page checks, project `/verify` with the `run-tldr-digest` recipe, Playwright MCP | The rules Claude must pass before you read a diff | A pre-commit framework (one more tool to learn) | step 1 |
 | Host | Vercel, one project with two services | The page and the API deploy together from one repo | Two hosts, one per service | step 3 |
 | CI and release | GitHub Actions; Vercel previews per PR; promote and roll back with the CLI | Production changes only to a deploy that was checked | Deploying to production on every push to `main` | step 4 |
 | Traces | LangSmith, one project per environment | Each digest's steps, tokens, cost and time | Reading logs | step 5 |
