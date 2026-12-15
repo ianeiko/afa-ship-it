@@ -18,6 +18,9 @@ stack and why.
   - `store.py`: stored digests, in Postgres when `POSTGRES_URL` is set and
     in memory otherwise.
   - `settings.py`: the only code that reads the environment.
+  - `checks.py`: code checks on a digest. `evals.py`: freezes a traced run
+    into the LangSmith dataset `afa-ship-it-digest-frozen` and scores the
+    prompt on it (real model, costs money).
   - `tests/`: saved issues, a scripted model and a fixed day. No key, no
     network.
 - `frontend/`: Next.js 16, React 19, Tailwind 4. Read `frontend/AGENTS.md`
@@ -86,3 +89,5 @@ cd backend && uv run pytest -q                                # tests, no key
   for Playwright. It shares the offline `run-tldr-digest` recipe with `/run`
   for launching and driving the page via Playwright MCP.
 - `/pr` opens a draft PR with a review guide and screenshots.
+- `/improve-from-trace <run URL>` turns a bad LangSmith run into a scored
+  prompt fix (`backend/evals.py`, real model, costs money).
