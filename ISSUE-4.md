@@ -2,9 +2,9 @@
 
 ## Goal
 
-The same checks run at three moments: the hook on each edit, the static
-checks before "done" (the first step of `/pr`), and CI before a merge. Production changes only by promoting
-a checked deploy, and is undone by rolling back.
+The hook lints each edit. The project `/verify` runs the static checks before
+"done" and CI repeats them before a merge. Promote a checked deploy to
+change production and roll back to undo it.
 
 ## Starting state
 
@@ -26,7 +26,7 @@ Budget: 120 changed lines (the command in `AGENTS.md`).
 ## Build
 
 - `.github/workflows/ci.yml`: on every pull request and push. Two jobs that
-  run exactly the static checks that `/pr` runs: `backend/` with `uv`,
+  run exactly the static checks that `/verify` runs: `backend/` with `uv`,
   `frontend/` with Node 22 and `npm ci`. No secrets. Say at the top why
   anything that calls the model stays out.
 - A preview per pull request: connect the repo with
@@ -50,8 +50,8 @@ Budget: 120 changed lines (the command in `AGENTS.md`).
 
 ## Acceptance checks
 
-- The page checks pass, and `/verify` finds nothing wrong in the app;
-  `ci.yml` runs the same static checks as `/pr` and uses no secrets.
+- `/verify` reports passing page checks and no findings.
+- `ci.yml` runs the same static checks as `/verify` and uses no secrets.
 - A pushed branch shows a green CI run (`gh run view`) and a Git preview
   whose `/api/health` names the pushed commit.
 - The three promote and rollback steps, each with its health output.
