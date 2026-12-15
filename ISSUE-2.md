@@ -8,7 +8,8 @@ diff.
 
 ## Starting state
 
-`step-1`: the kit is in place (`/verify`, Playwright MCP, the PR skill).
+`step-1`: the kit is in place (the page checks, the launch recipe that
+`/run` and `/verify` follow, Playwright MCP, the PR skill).
 The preset in `frontend/app/globals.css` already defines `.dark` colours;
 nothing turns them on.
 
@@ -35,7 +36,8 @@ Budget: 80 changed lines (the command in `AGENTS.md`).
 
 ## Acceptance checks
 
-- `/verify` passes, with two screenshots: light and dark.
+- The page checks pass, and `/verify` shows the page in light and in dark,
+  with a screenshot of each.
 - In dark mode the digest text, the links and the day buttons are readable
   in the dark screenshot.
 - Reload in dark mode: the page stays dark.

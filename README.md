@@ -55,7 +55,7 @@ of them builds the app's logic.
 
 | Step | Brief | What it adds |
 |---|---|---|
-| 1 Kit | [ISSUE-1.md](./ISSUE-1.md) | a lint hook, `/verify`, Playwright MCP, a skill that opens a PR with a review guide |
+| 1 Kit | [ISSUE-1.md](./ISSUE-1.md) | a lint hook, page checks, a launch recipe for Claude Code's `/run` and `/verify`, Playwright MCP, a skill that opens a PR with a review guide |
 | 2 Feature | [ISSUE-2.md](./ISSUE-2.md) | a dark mode toggle, with screenshots in the PR |
 | 3 Live | [ISSUE-3.md](./ISSUE-3.md) | a preview deploy, the key and the database, all through the Vercel CLI |
 | 4 Pipeline | [ISSUE-4.md](./ISSUE-4.md) | CI, a preview per PR, promote and roll back |

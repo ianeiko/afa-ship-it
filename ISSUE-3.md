@@ -69,7 +69,7 @@ Budget: 120 changed lines (the command in `AGENTS.md`).
 
 ## Acceptance checks
 
-- `/verify` passes.
+- The page checks pass, and `/verify` finds nothing wrong in the app.
 - `git ls-files | grep -E '\.env$|\.env\.local|\.vercel'` prints nothing.
 - `vercel env ls` lists `OPENROUTER_API_KEY` as `Secret` and `POSTGRES_URL`.
 - On the preview: `/api/health` gives `ok: true`; `/api/issues` lists five

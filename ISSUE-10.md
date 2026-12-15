@@ -24,6 +24,6 @@ Out: accounts, roles, anything stored per user.
 
 ## Acceptance checks
 
-- `/verify` passes.
+- The page checks pass, and `/verify` finds nothing wrong in the app.
 - Signed out: a stored day loads; a day with no stored digest says to sign in.
 - Signed in: that day gets its digest.
