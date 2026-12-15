@@ -5,6 +5,7 @@ memory, and a stand-in model that calls the real tools.
 """
 
 import datetime as dt
+import os
 import re
 from pathlib import Path
 
@@ -17,6 +18,7 @@ import tldr
 from digest import build_digester
 from main import create_app
 
+os.environ["LANGSMITH_TRACING"] = "false"  # the stand-in sends no traces
 SAVED = tldr.Saved(Path(__file__).parent / "issues")
 TODAY = dt.date(2026, 12, 8)  # the day after the newest saved issue
 ITEM = re.compile(r"\] story \|.*\n\s+Title: (.*)\n\s+Link: (.*)\n\s+Blurb: (.*)")
