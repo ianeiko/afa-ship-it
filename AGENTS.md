@@ -71,3 +71,13 @@ cd backend && uv run uvicorn main:app --reload --port 8000   # API
 cd frontend && npm run dev                                    # page on :3000
 cd backend && uv run pytest -q                                # tests, no key
 ```
+
+## Check
+
+- `.claude/hooks/lint.sh` lints each file Claude writes (Ruff, ESLint).
+- `/pr` uses one [`/verify`](.claude/skills/verify/SKILL.md) report. You can
+  also run it on demand. It overrides Claude Code's bundled `/verify`. It runs
+  Ruff, pytest, `npm run lint` and `npm run typecheck`, then `npm run check`
+  for Playwright. It shares the offline `run-tldr-digest` recipe with `/run`
+  for launching and driving the page via Playwright MCP.
+- `/pr` opens a draft PR with a review guide and screenshots.

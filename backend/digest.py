@@ -90,6 +90,10 @@ def build_digester(model=None, source=None, today=None) -> Digest:
             system_prompt=PROMPT.read_text(),
         )
         result = agent.invoke({"messages": [{"role": "user", "content": request}]})
+        for message in result["messages"]:
+            for call in getattr(message, "tool_calls", None) or []:
+                # one line per tool call, so scripts/servers.sh trace can show them
+                print(f"tool {call['name']} {call['args']} ({request})", flush=True)
         issues = [
             {"date": d, "url": fetched[d]["url"]} for d in sorted(fetched, reverse=True)
         ]
